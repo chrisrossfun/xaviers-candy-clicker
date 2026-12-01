@@ -27,6 +27,8 @@ button:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
 .stage{position:relative;background:radial-gradient(circle at 50% 42%,var(--sg1,#ff86b0) 0,var(--sg2,#ff4f8b) 45%,var(--sg3,#e2306f) 100%);border-radius:28px;color:#fff;padding:20px 20px 22px;overflow:hidden;display:flex;flex-direction:column;align-items:center;min-height:520px;box-shadow:0 10px 0 var(--sgs,#b81f57);transition:background .4s}
 @media(min-width:861px){.stage{position:sticky;top:16px;align-self:start}}
 .stage::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 18px,transparent 18px 36px);pointer-events:none}
+#secretD{cursor:default;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#secretG{cursor:default;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 #secretR{cursor:default;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 #secretX{cursor:default;-webkit-tap-highlight-color:transparent;user-select:none}
 h1{margin:0;font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:800;letter-spacing:-.5px;position:relative}
@@ -179,6 +181,40 @@ h1{margin:0;font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:800;lett
 .bsBar{flex:1;height:12px;background:#3d1f5c;border-radius:6px;overflow:hidden}.bsBar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#e03131,#ff9f1c)}
 #bsPad{width:min(100%,60vh)}
 #boss .invHelp{max-width:60vh}
+.nkBtn{background:#e03131;color:#fff;box-shadow:0 4px 0 #8a1c1c}.nkBtn:disabled{background:var(--track);color:var(--soft);box-shadow:none}
+.nuke{position:fixed;inset:0;z-index:60;overflow:hidden}.nuke[hidden]{display:none}
+.nkFlash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.nkFlash.go{animation:nkflash 2.6s ease-out forwards}
+@keyframes nkflash{0%{opacity:1}30%{opacity:.9}100%{opacity:0}}
+.nkCloud{position:absolute;left:50%;bottom:-4%;width:min(92vw,560px);margin-left:calc(min(92vw,560px)/-2);transform-origin:50% 100%;transform:scale(0);opacity:0;pointer-events:none}
+.nkCloud.go{animation:nkcloud 4.6s ease-out forwards}
+@keyframes nkcloud{0%{transform:scale(.08);opacity:1}55%{transform:scale(1);opacity:1}100%{transform:scale(1.12) translateY(-8%);opacity:0}}
+.nkCount{position:absolute;inset:0;background:rgba(40,0,0,.78);display:grid;place-content:center;justify-items:center;gap:14px;color:#fff;text-align:center;font-size:20px;font-weight:700}
+.nkCount[hidden]{display:none}
+.nkCount b{font-size:min(40vw,200px);line-height:1;color:#ff4f4f;text-shadow:0 0 30px #ff0000}
+.nkCount .btn{min-width:180px;font-size:20px}
+@media(prefers-reduced-motion:no-preference){.nkCount b{animation:nkpulse 1s ease-in-out infinite}body.nkShake .wrap{animation:nkshk .09s linear infinite}}
+@keyframes nkpulse{50%{transform:scale(1.12)}}
+@keyframes nkshk{0%{transform:translate(6px,-4px)}25%{transform:translate(-6px,5px)}50%{transform:translate(4px,6px)}75%{transform:translate(-5px,-6px)}}
+.nkEnd{position:absolute;inset:0;background:#000;color:#fff;overflow:hidden}
+.nkRoll{position:absolute;left:0;right:0;top:100%;text-align:center;display:grid;gap:10px;padding:0 20px;font-size:18px}
+.nkRoll h3{font-size:clamp(32px,8vw,52px);line-height:1.05;margin:0 0 6px;color:#ff4f8b}.nkRoll h4{margin:26px 0 2px;color:#ffd23f;font-size:20px}
+@media(prefers-reduced-motion:no-preference){.nkRoll{animation:nkroll 22s linear forwards}}
+@media(prefers-reduced-motion:reduce){.nkRoll{top:20px}}
+@keyframes nkroll{to{transform:translateY(calc(-100% - 100vh + 120px))}}
+.nkRestart{position:absolute;left:50%;bottom:24px;translate:-50% 0;min-width:240px}
+.goldTag{display:inline-block;background:#ffd23f;color:#5a2a00;font-size:12px;font-weight:800;border-radius:99px;padding:0 8px;margin-left:4px;vertical-align:middle}
+.bot.ss svg{filter:drop-shadow(0 0 4px #ffd23f) drop-shadow(0 3px 0 rgba(0,0,0,.18))}
+@media(prefers-reduced-motion:no-preference){.ssAura{transform-box:fill-box;transform-origin:50% 100%;animation:ssflick .16s ease-in-out infinite alternate}.bot.powerup{animation:pwrup 1.2s ease-out}}
+@keyframes ssflick{from{transform:scaleY(.92);opacity:.75}to{transform:scaleY(1.06);opacity:1}}
+@keyframes pwrup{0%{transform:scale(1)}25%{transform:scale(1.6);filter:brightness(2.4)}60%{transform:scale(1.2);filter:brightness(1.6)}100%{transform:scale(1)}}
+.scWide{width:min(100%,760px)}
+#scCv{display:block;width:100%;aspect-ratio:2/1;border-radius:12px;border:3px solid #3d1f5c;touch-action:none}
+.scHud{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:20px}.scHud b{font-size:30px}.scGoal{font-size:14px;opacity:.75;font-weight:600}
+.scModes{display:grid;gap:10px}.scPuBtn[aria-pressed=false]{background:var(--track);color:var(--soft);box-shadow:none}
+.scPuLine{min-height:22px;text-align:center;font-weight:700;color:#ffd23f}
+.scPad{display:none;justify-content:space-between;gap:12px}@media(hover:none){.scPad{display:flex}}
+.scPad div{display:flex;gap:8px}.scPad button{min-width:58px;min-height:58px;border:0;border-radius:14px;color:#fff;font-size:22px;font-weight:800;touch-action:none}
+.scPad .p1 button{background:#e2306f}.scPad .p2 button{background:#1b8e6d}
 /* toast + modal */
 #toasts{position:fixed;left:50%;bottom:18px;translate:-50% 0;display:grid;gap:8px;z-index:20;width:min(92vw,380px)}
 .toast{background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 16px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:tin .25s ease-out}
@@ -193,7 +229,7 @@ h1{margin:0;font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:800;lett
 <body>
 <div class="wrap">
   <section class="stage" aria-label="Doughnut counter">
-    <h1><span id="secretX">X</span>avier's Doughnut Clicke<span id="secretR">r</span></h1>
+    <h1><span id="secretX">X</span>avier's <span id="secretD">D</span>ou<span id="secretG">g</span>hnut Clicke<span id="secretR">r</span></h1>
     <div class="count"><b id="candy">0</b><span><span id="cps">0</span> per second · <span id="cpc">1</span> per tap</span></div>
     <button class="candyBtn" id="candyBtn" aria-label="Tap the doughnut">
       <svg viewBox="0 0 290 200" aria-hidden="true">
@@ -213,7 +249,7 @@ h1{margin:0;font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:800;lett
       <div class="lvlTop"><span>Level <span id="lvl">1</span></span><span><span id="xp">0</span> / <span id="xpNeed">20</span> taps</span></div>
       <div class="bar" role="progressbar" aria-label="Level progress"><i id="xpBar" style="width:0%"></i></div>
     </div>
-    <div class="chips"><span class="chip" id="clicksChip">0 taps</span><span class="chip" id="spChip">0 skill points</span><span class="chip hot" id="boostChip" hidden>Sugar rush x2</span><span class="chip hot" id="frenzyChip" hidden>Frenzy x7</span><span class="chip hot" id="turboChip" hidden>Turbo</span><span class="chip" id="crysChip" hidden></span><span class="chip hot" id="slayChip" hidden>Emperor Slayer</span></div>
+    <div class="chips"><span class="chip" id="clicksChip">0 taps</span><span class="chip" id="spChip">0 skill points</span><span class="chip hot" id="boostChip" hidden>Sugar rush x2</span><span class="chip hot" id="frenzyChip" hidden>Frenzy x7</span><span class="chip hot" id="turboChip" hidden>Turbo</span><span class="chip" id="crysChip" hidden></span><span class="chip hot" id="slayChip" hidden>Emperor Slayer</span><span class="chip" id="nukeChip" hidden></span><span class="chip hot" id="testChip" hidden>TEST MODE</span></div>
     <div class="chips"><button class="tog" id="musicBtn" aria-pressed="true">Music on</button><button class="tog" id="sfxBtn" aria-pressed="true">Sounds on</button></div>
   </section>
 
@@ -242,6 +278,7 @@ h1{margin:0;font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:800;lett
       <h2 id="rbTitle">Rebirth <small id="rbCount">Not reborn yet</small></h2>
       <div class="row"><svg class="ico" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4 36 18 22 40 8 18Z" fill="#b48cff"/><path d="M22 4 28 18 22 40 16 18Z" fill="#d6c2ff"/><path d="M8 18h28" stroke="#7b2cbf" stroke-width="2"/><path d="M16 10l3 4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><div><div class="name">Sugar crystals: <span id="rbHave">0</span> <span class="owned" id="rbBonus"></span></div><div class="desc">Bake 1 billion doughnuts in a run to rebirth. Every rebirth doubles your tap power forever (x2, x4, x8...) and each sugar crystal adds +10% doughnuts. Rebirth resets doughnuts, helpers, upgrades, skills and level. You keep your crystals and skins.</div><div class="desc" id="rbNext"></div></div><button class="btn gold" id="rbBtn" disabled>Rebirth</button></div>
       <div class="row"><span class="ico" id="bossIco"></span><div><div class="name">Boss battle: the Veggie Emperor</div><div class="desc" id="bossDesc"></div></div><button class="btn" id="bossBtn" disabled>Fight!</button></div>
+      <div class="row"><svg class="ico" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="26" r="14" fill="#3a0d2a"/><circle cx="22" cy="26" r="9" fill="#ff4f8b"/><circle cx="22" cy="26" r="4" fill="#3a0d2a"/><path d="M30 14l5-6" stroke="#8a4a14" stroke-width="3"/><path d="M35 8l3-3M36 10l4 0M34 6l0-4" stroke="#ffd23f" stroke-width="2" stroke-linecap="round"/></svg><div><div class="name">The doughnut nuke</div><div class="desc" id="nukeDesc"></div></div><button class="btn nkBtn" id="nukeBtn" disabled>Launch</button></div>
     </section>
     <div class="foot"><span>Progress saves automatically in this browser.</span><button class="ghost" id="resetBtn">Start over</button></div>
   </div>
@@ -263,7 +300,22 @@ h1{margin:0;font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:800;lett
 <div class="brPad" id="bsPad"><div class="brDir"><button data-k="left" aria-label="Left">←</button><button data-k="up" aria-label="Up">↑</button><button data-k="down" aria-label="Down">↓</button><button data-k="right" aria-label="Right">→</button></div><div class="brAct"><button data-k="jump" style="min-width:96px">Jump</button></div></div>
 <p class="invHelp">Phase 1: move with the arrows or drag, you fire automatically. Phase 2: move, jump with up or space, and shoot the mouth while it glows. Phase 3: move the rolling pin, break through the bricks and bounce the doughnut into the Emperor.</p>
 <div class="brEnd" id="bsCard" hidden><div class="invCard"><b id="bsCT"></b><div id="bsCM"></div><button class="btn gold" id="bsRetry">Retry this phase</button><button class="ghost invBtn" id="bsLeave">Back to the bakery</button></div></div></div>
+<div class="nuke" id="nuke" hidden><div class="nkFlash" id="nkFlash"></div><svg class="nkCloud" id="nkCloud" viewBox="0 0 200 230" aria-hidden="true"><defs><radialGradient id="nkG" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#fff3a0"/><stop offset=".5" stop-color="#ff9f1c"/><stop offset="1" stop-color="#e2306f"/></radialGradient></defs>
+<ellipse cx="100" cy="220" rx="96" ry="12" fill="#e9a650"/><path d="M78 222Q86 160 88 112H112Q114 160 122 222Z" fill="#ff7aa8"/><ellipse cx="100" cy="140" rx="42" ry="10" fill="#ffb3d0"/>
+<g fill="url(#nkG)"><circle cx="42" cy="84" r="32"/><circle cx="158" cy="84" r="32"/><circle cx="70" cy="50" r="34"/><circle cx="130" cy="50" r="34"/><circle cx="100" cy="40" r="38"/><ellipse cx="100" cy="86" rx="82" ry="44"/></g>
+<circle cx="100" cy="76" r="16" fill="#3a0d2a" opacity=".55"/>
+<g><rect x="50" y="60" width="10" height="4" rx="2" fill="#2fc79c" transform="rotate(-30 55 62)"/><rect x="140" y="64" width="10" height="4" rx="2" fill="#5ec8ff" transform="rotate(40 145 66)"/><rect x="88" y="30" width="10" height="4" rx="2" fill="#fff" transform="rotate(15 93 32)"/><rect x="120" y="100" width="10" height="4" rx="2" fill="#2fc79c" transform="rotate(-50 125 102)"/><rect x="62" y="100" width="10" height="4" rx="2" fill="#b48cff" transform="rotate(25 67 102)"/></g></svg>
+<div class="nkCount" id="nkCount" hidden><b id="nkNum">5</b><div>Doughnut nuke launching</div><button class="btn" id="nkAbort">ABORT</button></div>
+<div class="nkEnd" id="nkEnd" hidden><div class="nkRoll" id="nkRoll"></div><button class="btn gold nkRestart" id="nkRestart">Start again from nothing</button></div></div>
+<div class="brawl" id="soccer" hidden><div class="brTop scWide"><b class="brTitle">Slime Soccer</b><button class="ghost invBtn" id="scQuit">Quit</button></div>
+<div class="scHud scWide"><span style="color:#ff7aa8">Pink <b id="scS0">0</b></span><span class="scGoal" id="scGoalT">First to 5 goals</span><span style="color:#2fc79c"><b id="scS1">0</b> Mint</span></div>
+<div class="brWrap scWide"><canvas id="scCv" width="600" height="300"></canvas><div class="brEnd" id="scEnd" hidden><div class="invCard"><b id="scEndT"></b><div id="scEndM"></div><button class="btn gold" id="scRe">Rematch</button><button class="btn" id="scChange">Change game</button><button class="ghost invBtn" id="scBack">Back to the bakery</button></div></div>
+<div class="brEnd" id="scMenu" hidden><div class="invCard"><b>Pick a game</b><div class="scModes"><button class="btn gold" data-mode="soccer">Soccer</button><button class="btn gold" data-mode="basket">Basketball</button><button class="btn gold" data-mode="volley">Volleyball</button></div><button class="btn scPuBtn" id="scPuBtn" aria-pressed="true">Power-ups: on</button><button class="ghost invBtn" id="scMenuBack">Back to the bakery</button></div></div></div>
+<div class="scPuLine scWide" id="scPuLine"></div>
+<div class="scPad scWide"><div class="p1"><button data-k="a" aria-label="Pink left">←</button><button data-k="s" aria-label="Pink jump">↑</button><button data-k="d" aria-label="Pink right">→</button></div><div class="p2"><button data-k="j" aria-label="Mint left">←</button><button data-k="k" aria-label="Mint jump">↑</button><button data-k="l" aria-label="Mint right">→</button></div></div>
+<p class="invHelp scWide">Player 1 (pink): A left, S jump, D right · Player 2 (mint): J left, K jump, L right · Power-up orbs: B big, F fast, J super jump, M shrink your opponent, Z freeze your opponent</p></div>
 <div id="toasts" aria-live="polite"></div>
+<div class="modal" id="nkModal"><div class="panel"><h2 style="justify-content:center">Launch the doughnut nuke?</h2><div>This destroys the whole bakery: doughnuts, helpers, upgrades, skills, skins, crystals, rebirths and boss wins. There is no undo.</div><div class="acts"><button class="ghost" id="nkNo">Cancel</button><button class="btn nkBtn" id="nkYes">Launch</button></div></div></div>
 <div class="modal" id="rbModal"><div class="panel"><h2 style="justify-content:center">Rebirth?</h2><div id="rbAsk"></div><div class="acts"><button class="ghost" id="rbNo">Not yet</button><button class="btn gold" id="rbYes">Rebirth!</button></div></div></div>
 <div class="modal" id="modal"><div class="panel"><h2 style="justify-content:center">Start over?</h2><div>All doughnuts, levels and helpers will be wiped.</div><div class="acts"><button class="ghost" id="noReset">Keep playing</button><button class="btn" id="yesReset">Reset</button></div></div></div>
 
@@ -274,7 +326,7 @@ const SHOP=[
  {id:'lolly',name:'Xavier',desc:'Rolls out the dough',cost:100,rate:2,col:'#4dabf7'},
  {id:'fudge',name:'Atarah',desc:'Shakes on the sprinkles',cost:1100,rate:10,col:'#ffd23f'},
  {id:'choc',name:'Dominik',desc:'Fries doughnuts to golden perfection',cost:12000,rate:50,col:'#2fc79c'},
- {id:'mine',name:'Sprinkle mine',desc:'Digging up rainbow sprinkles',cost:130000,rate:260,col:'#8fd3ff'},
+ {id:'mine',name:'Mrs. Usher',desc:'Serves the doughnuts with a smile',cost:130000,rate:260,col:'#8fd3ff'},
  {id:'planet',name:'Doughnut planet',desc:'A ring-shaped world',cost:1.4e6,rate:1400,col:'#b48cff'},
  {id:'cloud',name:'Icing cloud',desc:'Rains sweet glaze',cost:2e7,rate:7800,col:'#ffb3e0'},
  {id:'cane',name:'Cruller forest',desc:'Twisted trees of dough',cost:3.3e8,rate:44000,col:'#ff6b6b'},
@@ -308,7 +360,8 @@ const SKINS=[
  {id:'golden',name:'Golden Aura',desc:'Honey glaze, powered up and glowing',lvl:10,cost:1e5,body:['#fff1c9','#f2c46b','#c98a2e'],bs:'#8a5a14',st:'#ffd84d',ws:'#c99400',wrap:['#ffffff','#fff3a0'],aura:'#ffe14d',spark:'#fff7c2',stage:['#5a4bd6','#3a2ea8','#22186e','#140d45']},
  {id:'thunder',name:'Thunder Storm',desc:'Blue glaze crackling with lightning',lvl:15,cost:2e6,body:['#ffe2a8','#e9a650','#b86b25'],bs:'#8a4a14',st:'#4dabf7',ws:'#1864ab',wrap:['#ffffff','#d0ebff'],aura:'#74c0fc',spark:'#ffffff',stage:['#3b5bdb','#2541b2','#16287a','#0d1a52']},
  {id:'shadow',name:'Shadow Rival',desc:'Dark chocolate with a violet aura',lvl:20,cost:5e7,body:['#c99a72','#8a5a3a','#5a341e'],bs:'#3a1e0e',st:'#4a2414',ws:'#2a1006',wrap:['#c77dff','#ff4fd8'],aura:'#c77dff',stage:['#4a1a6b','#2d0a45','#170326','#0b0114']},
- {id:'ultra',name:'Ultra Spirit',desc:'Silver vanilla, the final form',lvl:30,cost:1e9,body:['#fff8ea','#f0dcb4','#cfb27e'],bs:'#9a8058','st':'#f4f7fb',ws:'#a9b4c2',wrap:['#9fd8ff','#c3b5ff'],aura:'#b8e4ff',spark:'#e7f6ff',stage:['#5ba8d8','#2f7fb5','#1a5682','#0e3555']}];
+ {id:'ultra',name:'Ultra Spirit',desc:'Silver vanilla, the final form',lvl:30,cost:1e9,body:['#fff8ea','#f0dcb4','#cfb27e'],bs:'#9a8058','st':'#f4f7fb',ws:'#a9b4c2',wrap:['#9fd8ff','#c3b5ff'],aura:'#b8e4ff',spark:'#e7f6ff',stage:['#5ba8d8','#2f7fb5','#1a5682','#0e3555']},
+ {id:'infinity',name:'Infinity Prism',desc:'Beyond Ultra: a rainbow glaze that never stops shifting',lvl:1,reb:3,cost:5e10,body:['#fffdf5','#ffe9b0','#e0b862'],bs:'#9a7a3a',st:'#ff7aa8',ws:'#ffffff',wrap:['#ffffff','#ffd23f'],aura:'#ffffff',spark:'#fff7c2',stage:['#3a1a6b','#1e0e45','#0d0626','#05020f'],rainbow:1}];
 const KEY='candyClickerSave1';
 const fresh=()=>({candy:0,total:0,clicks:0,level:1,xp:0,sp:0,skills:{finger:0,crit:0,rush:0,luck:0},owned:{},play:0,claimed:[false,false,false],round:1,boostLeft:0,upgrades:{},goldCaught:0,frenzyLeft:0,skinsOwned:{classic:true},skin:'classic',runTotal:0,crystals:0,rebirths:0});
 let s=fresh();
@@ -338,8 +391,8 @@ const SFX={
   claim(){if(!AU.sfx||!AU.ctx)return;const t=AU.ctx.currentTime;[72,72,76,79,84].forEach((m,i)=>tone(mf(m),i===4?0.5:0.13,'square',0.12,t+i*0.1));tone(mf(48),0.9,'triangle',0.3,t+0.4)}
 };
 /* six original fighting-style tracks, one per skin */
-const TRACKS={"boss": {"bpm": 176, "wave": "sawtooth", "lv": 0.06, "bass": "pedal", "drums": "double", "stab": [2, 6], "root": [40, 40, 41, 40, 36, 38, 35, 35], "choir": [[64, 67, 71], [64, 67, 71], [65, 69, 72], [64, 67, 71], [60, 64, 67], [62, 66, 69], [59, 63, 66], [59, 63, 66]], "padLv": 0.025, "padCut": 1300, "mel": [76, 0, 76, 77, 76, 0, 74, 71, 72, 0, 71, 0, 67, 0, 71, 72, 77, 0, 77, 76, 77, 0, 81, 0, 79, 0, 77, 76, 75, 0, 76, 0, 84, 0, 83, 0, 79, 0, 76, 0, 81, 0, 79, 78, 74, 0, 78, 81, 83, 0, 81, 0, 78, 0, 75, 0, 71, 0, 75, 0, 78, 0, 83, 0]}, "brawl": {"bpm": 182, "wave": "sawtooth", "lv": 0.065, "bass": "oct", "drums": "rock", "stab": [2, 6], "root": [43, 39, 41, 38, 43, 39, 36, 38], "mel": [67, 0, 70, 0, 74, 0, 72, 70, 70, 0, 67, 0, 63, 0, 65, 67, 69, 0, 72, 0, 77, 0, 76, 74, 74, 0, 72, 0, 69, 0, 66, 0, 79, 0, 77, 0, 74, 0, 77, 79, 82, 0, 79, 0, 75, 0, 74, 75, 76, 0, 74, 0, 72, 0, 74, 76, 78, 0, 74, 0, 81, 0, 78, 0]}, "classic": {"bpm": 150, "wave": "sawtooth", "lv": 0.06, "bass": "oct", "drums": "rock", "stab": [2, 6], "root": [40, 36, 38, 40, 40, 36, 38, 35], "mel": [76, 0, 76, 74, 76, 0, 79, 0, 76, 74, 72, 0, 71, 0, 72, 74, 74, 0, 74, 72, 74, 0, 78, 0, 79, 0, 78, 0, 76, 0, 0, 0, 64, 67, 71, 76, 0, 76, 74, 76, 79, 0, 76, 0, 72, 0, 76, 79, 81, 0, 79, 78, 79, 0, 74, 0, 78, 0, 75, 0, 71, 0, 75, 78]}, "ember": {"bpm": 172, "wave": "square", "lv": 0.07, "bass": "oct", "bassWave": "triangle", "bassLv": 0.3, "drums": "chip", "stab": [], "root": [38, 34, 36, 33, 38, 34, 36, 33], "mel": [74, 0, 74, 0, 77, 0, 76, 74, 72, 0, 70, 0, 72, 74, 0, 0, 76, 0, 76, 0, 79, 0, 77, 76, 73, 0, 76, 0, 81, 0, 0, 0, 86, 0, 84, 0, 81, 0, 77, 81, 82, 0, 81, 79, 77, 0, 74, 0, 79, 0, 77, 0, 76, 0, 72, 76, 73, 0, 76, 0, 79, 0, 81, 0], "intro": [86, 85, 84, 83, 82, 81, 80, 79, 78, 77, 76, 75, 74, 73, 72, 71]}, "golden": {"bpm": 150, "wave": "sawtooth", "lv": 0.05, "bass": "osti", "drums": "epic", "stab": [], "root": [40, 40, 36, 35, 40, 45, 36, 35], "choir": [[64, 67, 71], [64, 67, 71], [60, 64, 67], [59, 63, 66], [64, 67, 71], [57, 60, 64], [60, 64, 67], [59, 63, 66]], "mel": [76, 0, 0, 0, 74, 0, 71, 0, 76, 0, 0, 0, 79, 0, 78, 0, 76, 0, 0, 0, 72, 0, 74, 76, 75, 0, 0, 0, 71, 0, 0, 0, 83, 0, 0, 0, 81, 0, 79, 0, 81, 0, 0, 0, 76, 0, 72, 0, 76, 0, 79, 0, 84, 0, 83, 0, 78, 0, 0, 0, 75, 0, 71, 0]}, "thunder": {"bpm": 160, "lead": "shamisen", "wave": "sawtooth", "lv": 0.16, "bass": "oct", "bassWave": "triangle", "bassLv": 0.28, "drums": "taiko", "stab": [], "root": [40, 40, 41, 40, 45, 45, 41, 40], "mel": [76, 0, 77, 76, 71, 0, 72, 71, 69, 0, 71, 72, 71, 0, 64, 0, 65, 0, 69, 0, 71, 72, 76, 0, 77, 76, 72, 71, 76, 0, 0, 0, 81, 0, 77, 0, 76, 0, 72, 76, 77, 0, 76, 72, 71, 0, 69, 0, 72, 71, 69, 0, 65, 0, 69, 71, 64, 0, 0, 64, 76, 0, 64, 0]}, "shadow": {"bpm": 76, "lead": "piano", "wave": "sine", "lv": 0.16, "bass": "soft", "drums": "none", "stab": [], "root": [43, 40, 36, 38, 43, 35, 36, 38], "choir": [[55, 59, 62, 66], [52, 55, 59, 62], [48, 55, 59, 64], [50, 57, 62, 66], [55, 59, 62, 66], [47, 54, 57, 62], [48, 55, 59, 64], [50, 55, 57, 62]], "padLv": 0.022, "padCut": 900, "mel": [71, 0, 0, 74, 0, 0, 78, 0, 79, 0, 0, 0, 74, 0, 0, 0, 76, 0, 0, 71, 0, 0, 67, 0, 69, 0, 0, 0, 0, 0, 66, 0, 71, 0, 0, 74, 0, 0, 79, 0, 78, 0, 0, 74, 0, 0, 71, 0, 72, 0, 71, 0, 67, 0, 64, 0, 66, 0, 0, 0, 69, 0, 0, 0]}, "ultra": {"bpm": 140, "wave": "triangle", "lv": 0.14, "echo": 1, "bass": "oct", "drums": "rock", "stab": [], "root": [35, 31, 38, 33, 35, 31, 40, 30], "mel": [74, 0, 73, 0, 71, 0, 66, 0, 67, 0, 71, 0, 74, 0, 0, 0, 78, 0, 76, 0, 74, 0, 73, 74, 76, 0, 0, 0, 73, 0, 0, 0, 74, 76, 78, 0, 81, 0, 78, 0, 79, 0, 78, 76, 74, 0, 71, 0, 76, 0, 74, 0, 71, 0, 67, 0, 70, 0, 73, 0, 78, 0, 0, 0]}};
-let mStep=0,mNext=0,mTrack='';
+const TRACKS={"slime": {"bpm": 132, "wave": "sawtooth", "lv": 0.065, "bass": "pedal", "drums": "rock", "stab": [2, 6], "root": [42, 42, 38, 40, 42, 38, 40, 37], "choir": [[54, 57, 61], [54, 57, 61], [50, 54, 57], [52, 56, 59], [54, 57, 61], [50, 54, 57], [52, 56, 59], [49, 53, 56]], "padLv": 0.02, "padCut": 1100, "mel": [69, 0, 69, 0, 68, 66, 0, 0, 64, 0, 66, 0, 69, 0, 68, 0, 69, 0, 69, 0, 71, 73, 0, 0, 71, 0, 69, 0, 68, 0, 64, 0, 73, 0, 73, 0, 76, 0, 73, 71, 69, 0, 71, 0, 73, 0, 0, 0, 76, 0, 74, 0, 73, 0, 71, 0, 73, 0, 0, 0, 77, 0, 73, 0]}, "infinity": {"bpm": 96, "max": 232, "accel": 5, "noVary": 1, "lead": "shamisen", "wave": "sawtooth", "lv": 0.2, "bass": "oct", "bassWave": "triangle", "bassLv": 0.26, "drums": "epic", "stab": [], "root": [35, 30, 35, 38, 30, 37, 30, 33], "mel": [59, 61, 62, 64, 66, 62, 66, 0, 65, 61, 65, 0, 64, 60, 64, 0, 59, 61, 62, 64, 66, 62, 66, 71, 69, 66, 62, 66, 69, 0, 0, 0, 66, 68, 69, 71, 73, 69, 73, 0, 72, 68, 72, 0, 71, 67, 71, 0, 66, 68, 69, 71, 73, 69, 73, 78, 76, 73, 69, 73, 76, 0, 0, 0]}, "boss": {"bpm": 176, "wave": "sawtooth", "lv": 0.06, "bass": "pedal", "drums": "double", "stab": [2, 6], "root": [40, 40, 41, 40, 36, 38, 35, 35], "choir": [[64, 67, 71], [64, 67, 71], [65, 69, 72], [64, 67, 71], [60, 64, 67], [62, 66, 69], [59, 63, 66], [59, 63, 66]], "padLv": 0.025, "padCut": 1300, "mel": [76, 0, 76, 77, 76, 0, 74, 71, 72, 0, 71, 0, 67, 0, 71, 72, 77, 0, 77, 76, 77, 0, 81, 0, 79, 0, 77, 76, 75, 0, 76, 0, 84, 0, 83, 0, 79, 0, 76, 0, 81, 0, 79, 78, 74, 0, 78, 81, 83, 0, 81, 0, 78, 0, 75, 0, 71, 0, 75, 0, 78, 0, 83, 0]}, "brawl": {"bpm": 182, "wave": "sawtooth", "lv": 0.065, "bass": "oct", "drums": "rock", "stab": [2, 6], "root": [43, 39, 41, 38, 43, 39, 36, 38], "mel": [67, 0, 70, 0, 74, 0, 72, 70, 70, 0, 67, 0, 63, 0, 65, 67, 69, 0, 72, 0, 77, 0, 76, 74, 74, 0, 72, 0, 69, 0, 66, 0, 79, 0, 77, 0, 74, 0, 77, 79, 82, 0, 79, 0, 75, 0, 74, 75, 76, 0, 74, 0, 72, 0, 74, 76, 78, 0, 74, 0, 81, 0, 78, 0]}, "classic": {"bpm": 150, "wave": "sawtooth", "lv": 0.06, "bass": "oct", "drums": "rock", "stab": [2, 6], "root": [40, 36, 38, 40, 40, 36, 38, 35], "mel": [76, 0, 76, 74, 76, 0, 79, 0, 76, 74, 72, 0, 71, 0, 72, 74, 74, 0, 74, 72, 74, 0, 78, 0, 79, 0, 78, 0, 76, 0, 0, 0, 64, 67, 71, 76, 0, 76, 74, 76, 79, 0, 76, 0, 72, 0, 76, 79, 81, 0, 79, 78, 79, 0, 74, 0, 78, 0, 75, 0, 71, 0, 75, 78]}, "ember": {"bpm": 172, "wave": "square", "lv": 0.07, "bass": "oct", "bassWave": "triangle", "bassLv": 0.3, "drums": "chip", "stab": [], "root": [38, 34, 36, 33, 38, 34, 36, 33], "mel": [74, 0, 74, 0, 77, 0, 76, 74, 72, 0, 70, 0, 72, 74, 0, 0, 76, 0, 76, 0, 79, 0, 77, 76, 73, 0, 76, 0, 81, 0, 0, 0, 86, 0, 84, 0, 81, 0, 77, 81, 82, 0, 81, 79, 77, 0, 74, 0, 79, 0, 77, 0, 76, 0, 72, 76, 73, 0, 76, 0, 79, 0, 81, 0], "intro": [86, 85, 84, 83, 82, 81, 80, 79, 78, 77, 76, 75, 74, 73, 72, 71]}, "golden": {"bpm": 150, "wave": "sawtooth", "lv": 0.05, "bass": "osti", "drums": "epic", "stab": [], "root": [40, 40, 36, 35, 40, 45, 36, 35], "choir": [[64, 67, 71], [64, 67, 71], [60, 64, 67], [59, 63, 66], [64, 67, 71], [57, 60, 64], [60, 64, 67], [59, 63, 66]], "mel": [76, 0, 0, 0, 74, 0, 71, 0, 76, 0, 0, 0, 79, 0, 78, 0, 76, 0, 0, 0, 72, 0, 74, 76, 75, 0, 0, 0, 71, 0, 0, 0, 83, 0, 0, 0, 81, 0, 79, 0, 81, 0, 0, 0, 76, 0, 72, 0, 76, 0, 79, 0, 84, 0, 83, 0, 78, 0, 0, 0, 75, 0, 71, 0]}, "thunder": {"bpm": 160, "lead": "shamisen", "wave": "sawtooth", "lv": 0.16, "bass": "oct", "bassWave": "triangle", "bassLv": 0.28, "drums": "taiko", "stab": [], "root": [40, 40, 41, 40, 45, 45, 41, 40], "mel": [76, 0, 77, 76, 71, 0, 72, 71, 69, 0, 71, 72, 71, 0, 64, 0, 65, 0, 69, 0, 71, 72, 76, 0, 77, 76, 72, 71, 76, 0, 0, 0, 81, 0, 77, 0, 76, 0, 72, 76, 77, 0, 76, 72, 71, 0, 69, 0, 72, 71, 69, 0, 65, 0, 69, 71, 64, 0, 0, 64, 76, 0, 64, 0]}, "shadow": {"bpm": 76, "lead": "piano", "wave": "sine", "lv": 0.16, "bass": "soft", "drums": "none", "stab": [], "root": [43, 40, 36, 38, 43, 35, 36, 38], "choir": [[55, 59, 62, 66], [52, 55, 59, 62], [48, 55, 59, 64], [50, 57, 62, 66], [55, 59, 62, 66], [47, 54, 57, 62], [48, 55, 59, 64], [50, 55, 57, 62]], "padLv": 0.022, "padCut": 900, "mel": [71, 0, 0, 74, 0, 0, 78, 0, 79, 0, 0, 0, 74, 0, 0, 0, 76, 0, 0, 71, 0, 0, 67, 0, 69, 0, 0, 0, 0, 0, 66, 0, 71, 0, 0, 74, 0, 0, 79, 0, 78, 0, 0, 74, 0, 0, 71, 0, 72, 0, 71, 0, 67, 0, 64, 0, 66, 0, 0, 0, 69, 0, 0, 0]}, "ultra": {"bpm": 152, "wave": "square", "lv": 0.07, "bass": "walk", "drums": "break", "stab": [4], "root": [38, 38, 41, 41, 43, 43, 45, 45], "mel": [62, 0, 65, 62, 69, 0, 67, 65, 67, 0, 69, 0, 74, 0, 72, 69, 65, 65, 0, 69, 72, 0, 69, 67, 69, 0, 72, 0, 77, 0, 76, 74, 74, 0, 74, 77, 79, 0, 77, 74, 72, 0, 70, 0, 74, 0, 70, 67, 73, 0, 76, 0, 79, 0, 81, 79, 76, 0, 73, 0, 69, 0, 61, 64]}};
+let mStep=0,mNext=0,mTrack='',mAccel=0,mAccMul=1;
 function drum(kind,t,vol){const c=AU.ctx;
   if(kind==='kick'){const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+0.12);g.gain.setValueAtTime(vol||0.6,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.18);o.connect(g);g.connect(AU.tb);o.start(t);o.stop(t+0.2);return}
   const n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();n.buffer=AU.noise;
@@ -358,9 +411,9 @@ function boom(t,vol,f1,f2,d){const c=AU.ctx,o=c.createOscillator(),g=c.createGai
 function keys(m,t,vol){const c=AU.ctx,o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),g2=c.createGain();o.type='sine';o2.type='triangle';o.frequency.value=mf(m);o2.frequency.value=mf(m)*2;g2.gain.value=0.18;
   g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+0.012);g.gain.exponentialRampToValueAtTime(0.001,t+2.2);o.connect(g);o2.connect(g2);g2.connect(g);g.connect(AU.tb);o.start(t);o2.start(t);o.stop(t+2.3);o2.stop(t+2.3)}
 function lead(m,t,spb,tr,vol){if(tr.lead==='shamisen')pluck(m,t,vol);else if(tr.lead==='piano'){keys(m,t,vol);keys(m,t+spb*3,vol*0.25)}else{tone(mf(m),spb*(tr.choir?1.6:0.85),tr.wave,vol,t,0,AU.tb);if(tr.echo)tone(mf(m),spb*0.8,tr.wave,vol*0.35,t+spb*1.5,0,AU.tb)}}
-function beat(gs,t,spb,tr){const sec=gs>>6,i=gs&63,bar=i>>3,b=i&7,src=sec===3?(bar+4)%8:bar,r=tr.root[src];
-  const m=sec===2?tr.mel[src*8+(7-b)]:tr.mel[src*8+b];
-  if(m){if(sec===2)lead(m-12,t,spb,tr,tr.lv*0.7);else{lead(m,t,spb,tr,tr.lv);if(sec===1)lead(m+12,t,spb,tr,tr.lv*0.35)}}
+function beat(gs,t,spb,tr){const sec=gs>>6,i=gs&63,bar=i>>3,b=i&7,src=(sec===3&&!tr.noVary)?(bar+4)%8:bar,r=tr.root[src],vm=tr.accel?mAccMul:1;
+  const m=(sec===2&&!tr.noVary)?tr.mel[src*8+(7-b)]:tr.mel[src*8+b];
+  if(m){if(sec===2&&!tr.noVary)lead(m-12,t,spb,tr,tr.lv*0.7);else{lead(m,t,spb,tr,tr.lv*vm);if(sec===1||(tr.accel&&mAccMul>1.4))lead(m+12,t,spb,tr,tr.lv*0.35*vm)}}
   if(tr.choir&&b===0)tr.choir[src].forEach(n=>pad(n,t,spb*8,tr.padLv,tr.padCut));
   if(sec!==2||b%2===0){
     if(tr.bass==='oct')tone(mf(b%2?r+24:r+12),spb*0.8,tr.bassWave||'square',tr.bassLv||0.08,t,0,AU.tb);
@@ -380,10 +433,10 @@ function beat(gs,t,spb,tr){const sec=gs>>6,i=gs&63,bar=i>>3,b=i&7,src=sec===3?(b
   else if(d==='taiko'){if(b===0||b===3||b===4||(b===6&&bar%2))boom(t,0.7,120,55,0.5);if(b===2||b===6)drum('snare',t,0.18);if(b%2)drum('hat',t,0.14)}
   else if(d==='epic'){if(b===0||b===3||b===6)boom(t,0.6,85,60,0.7);if(bar%4===3&&b>=6){drum('snare',t,0.3);drum('snare',t+spb/2,0.35)}if(b%2===0)drum('hat',t,0.08)}
   else{if(b===0||b===3||b===5)drum('kick',t);if(b===2||b===6)drum('snare',t);if(b===7)drum('snare',t,0.15);drum('hat',t)}}
-function startMusic(){mNext=AU.ctx.currentTime+0.1;setInterval(()=>{const c=AU.ctx;if(!c||c.state!=='running'||!AU.music)return;
-  const id=bossOn?'boss':brawlOn?'brawl':TRACKS[s.skin]?s.skin:'classic',tr=TRACKS[id];if(id!==mTrack){if(mTrack){const old=AU.tb;old.gain.setTargetAtTime(0,c.currentTime,0.02);setTimeout(()=>{try{old.disconnect()}catch(e){}},500);AU.tb=c.createGain();AU.tb.connect(AU.mg)}mTrack=id;mStep=0;mNext=c.currentTime+0.05;if(tr.intro){const q=60/tr.bpm/4;tr.intro.forEach((m,i)=>tone(mf(m),q*0.9,tr.wave,tr.lv,mNext+i*q,0,AU.tb));mNext+=tr.intro.length*q}}
-  const spb=60/(tr.bpm+(bossOn?(BS&&BS.phase===3?18:0):s.frenzyLeft>0?40:s.boostLeft>0?25:0))/2;if(mNext<c.currentTime-0.2)mNext=c.currentTime+0.05;
-  while(mNext<c.currentTime+0.15){beat(mStep,mNext,spb,tr);mNext+=spb;mStep=(mStep+1)%256}},25)}
+function startMusic(){mNext=AU.ctx.currentTime+0.1;setInterval(()=>{const c=AU.ctx;if(!c||c.state!=='running'||!AU.music||nukeOn)return;
+  const id=soccerOn?'slime':bossOn?'boss':brawlOn?'brawl':TRACKS[s.skin]?s.skin:'classic',tr=TRACKS[id];if(id!==mTrack){if(mTrack){const old=AU.tb;old.gain.setTargetAtTime(0,c.currentTime,0.02);setTimeout(()=>{try{old.disconnect()}catch(e){}},500);AU.tb=c.createGain();AU.tb.connect(AU.mg)}mTrack=id;mStep=0;mAccel=0;mAccMul=1;mNext=c.currentTime+0.05;if(tr.intro){const q=60/tr.bpm/4;tr.intro.forEach((m,i)=>tone(mf(m),q*0.9,tr.wave,tr.lv,mNext+i*q,0,AU.tb));mNext+=tr.intro.length*q}}
+  const spb=60/(tr.bpm+(tr.accel?mAccel:0)+(bossOn?(BS&&BS.phase===3?18:0):s.frenzyLeft>0?40:s.boostLeft>0?25:0))/2;if(mNext<c.currentTime-0.2)mNext=c.currentTime+0.05;
+  while(mNext<c.currentTime+0.15){beat(mStep,mNext,spb,tr);mNext+=spb;mStep=(mStep+1)%256;if(tr.accel&&mStep%8===0){mAccel+=tr.accel;if(tr.bpm+mAccel>tr.max){mAccel=0;mStep=0}mAccMul=1+mAccel/(tr.max-tr.bpm)*0.8}}},25)}
 function initAudio(){
   if(AU.ctx){if(AU.ctx.state==='suspended'&&document.visibilityState==='visible')AU.ctx.resume();return}
   try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AU.ctx=new C();
@@ -401,7 +454,7 @@ const time=t=>{t=Math.max(0,Math.ceil(t));return Math.floor(t/60)+':'+String(t%6
 const xpNeed=l=>Math.floor(20*Math.pow(1.45,l-1));
 const boost=()=>s.boostLeft>0?2:1;
 const has=id=>!!s.upgrades[id];
-const itemMult=id=>(has(id+'1')?2:1)*(has(id+'2')?2:1);
+const itemMult=id=>(has(id+'1')?2:1)*(has(id+'2')?2:1)*((s.owned[id]||0)>=100?3:1);
 const skinMult=()=>1+0.05*(Object.keys(s.skinsOwned).length-1);
 const globalMult=()=>(1+0.1*(s.crystals||0))*skinMult()*(has('g1')?1.5:1)*(has('g2')?2:1)*(has('g3')?3:1);
 const tapMult=()=>(has('tap1')?2:1)*(has('tap2')?2:1)*(has('tap3')?3:1);
@@ -443,7 +496,7 @@ function renderShop(){
   renderCrew();
   let top=-1;SHOP.forEach((b,i)=>{if(s.owned[b.id])top=i});const vis=SHOP.slice(0,Math.max(2,top+3));
   const rateTxt=b=>{const r=b.rate*itemMult(b.id);return r<1?r:fmt(r)};
-  $('shop').innerHTML=vis.map(b=>`<div class="row"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${BOTS[b.id]}</svg><div><div class="name">${b.name}</div><div class="desc">${b.desc} · ${rateTxt(b)}/s each</div><div class="owned">Owned: ${s.owned[b.id]||0}</div></div><button class="btn" data-buy="${b.id}">${fmt(cost(b))}</button></div>`).join('')+(vis.length<SHOP.length?`<div class="more">${SHOP.length-vis.length} more helpers unlock as you buy</div>`:'');
+  $('shop').innerHTML=vis.map(b=>`<div class="row"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${botSvg(b.id)}</svg><div><div class="name">${b.name}${isGold(b.id)?' <span class="goldTag">Golden form</span>':''}</div><div class="desc">${b.desc} · ${rateTxt(b)}/s each${isGold(b.id)?' (x3 golden power)':' · Golden form at 100'}</div><div class="owned">Owned: ${s.owned[b.id]||0}</div></div><button class="btn" data-buy="${b.id}">${fmt(cost(b))}</button></div>`).join('')+(vis.length<SHOP.length?`<div class="more">${SHOP.length-vis.length} more helpers unlock as you buy</div>`:'');
 }
 function applySkin(){
   const k=SKINS.find(x=>x.id===s.skin)||SKINS[0],c=$('candyBtn'),st=document.querySelector('.stage');
@@ -460,36 +513,45 @@ function flames(r1,r2,n){let d='';for(let i=0;i<n*2;i++){const a=Math.PI*i/n-Mat
   for(let i=0;i<26;i++){const a=rnd()*Math.PI*2,r=42+rnd()*22,x=145+Math.cos(a)*r,y=100+Math.sin(a)*r,c=['var(--w1)','var(--w2)','#fff'][i%3];sp+=`<rect x="${(x-6).toFixed(1)}" y="${(y-2).toFixed(1)}" width="12" height="4.5" rx="2.2" style="fill:${c}" transform="rotate(${Math.floor(rnd()*180)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}
   $('sprinkles').innerHTML=sp})();
 $('auraOuter').setAttribute('d',flames(80,100,16));$('auraInner').setAttribute('d',flames(78,88,16));
-const skinIco=k=>`<svg class="ico" viewBox="0 0 44 44" aria-hidden="true">${k.aura?`<circle cx="22" cy="22" r="22" fill="${k.aura}" opacity=".45"/>`:''}<circle cx="22" cy="22" r="18" fill="${k.body[1]}" stroke="${k.bs}" stroke-width="2"/><circle cx="22" cy="22" r="14" fill="${k.st}"/><circle cx="22" cy="22" r="6" fill="var(--panel)" stroke="${k.bs}" stroke-width="2"/><rect x="10" y="16" width="6" height="2.5" rx="1.2" fill="${k.wrap[0]}" transform="rotate(-30 13 17)"/><rect x="28" y="27" width="6" height="2.5" rx="1.2" fill="${k.wrap[1]}" transform="rotate(40 31 28)"/></svg>`;
+const skinIco=k=>`<svg class="ico" viewBox="0 0 44 44" aria-hidden="true">${k.rainbow?'<defs><linearGradient id="rbw" x1="0" x2="1"><stop offset="0" stop-color="#ff4f8b"/><stop offset=".33" stop-color="#ffd23f"/><stop offset=".66" stop-color="#2fc79c"/><stop offset="1" stop-color="#5ec8ff"/></linearGradient></defs>':''}${k.aura?`<circle cx="22" cy="22" r="22" fill="${k.aura}" opacity=".45"/>`:''}<circle cx="22" cy="22" r="18" fill="${k.body[1]}" stroke="${k.bs}" stroke-width="2"/><circle cx="22" cy="22" r="14" fill="${k.rainbow?'url(#rbw)':k.st}"/><circle cx="22" cy="22" r="6" fill="var(--panel)" stroke="${k.bs}" stroke-width="2"/><rect x="10" y="16" width="6" height="2.5" rx="1.2" fill="${k.wrap[0]}" transform="rotate(-30 13 17)"/><rect x="28" y="27" width="6" height="2.5" rx="1.2" fill="${k.wrap[1]}" transform="rotate(40 31 28)"/></svg>`;
 let skinKey='';
+const skOpen=k=>s.level>=k.lvl&&(s.rebirths||0)>=(k.reb||0);
 function renderSkins(force){
-  const key=s.skin+'|'+Object.keys(s.skinsOwned).join()+'|'+SKINS.filter(k=>s.level>=k.lvl).length;
+  const key=s.skin+'|'+Object.keys(s.skinsOwned).join()+'|'+SKINS.filter(skOpen).length;
   if(!force&&key===skinKey)return;skinKey=key;
-  $('skins').innerHTML=SKINS.map(k=>{const own=!!s.skinsOwned[k.id],on=s.skin===k.id,open=s.level>=k.lvl;
-    const lab=on?'Equipped':own?'Equip':open?fmt(k.cost):'Level '+k.lvl;
-    return `<div class="row">${skinIco(k)}<div><div class="name">${k.name}</div><div class="desc">${k.desc}${own?'':' · unlocks at level '+k.lvl}</div></div><button class="btn${own?' gold':''}" data-skinid="${k.id}" ${on||(!own&&!open)?'disabled':''}>${lab}</button></div>`}).join('');
+  $('skins').innerHTML=SKINS.map(k=>{const own=!!s.skinsOwned[k.id],on=s.skin===k.id,open=skOpen(k);
+    const lab=on?'Equipped':own?'Equip':open?fmt(k.cost):k.reb&&(s.rebirths||0)<k.reb?k.reb+' rebirths':'Level '+k.lvl;
+    return `<div class="row">${skinIco(k)}<div><div class="name">${k.name}</div><div class="desc">${k.desc}${own?'':k.reb?' · unlocks after '+k.reb+' rebirths':' · unlocks at level '+k.lvl}</div></div><button class="btn${own?' gold':''}" data-skinid="${k.id}" ${on||(!own&&!open)?'disabled':''}>${lab}</button></div>`}).join('');
 }
 const face=(x,y,c='#3a0d2a')=>`<circle cx="${x-4}" cy="${y}" r="1.8" fill="${c}"/><circle cx="${x+4}" cy="${y}" r="1.8" fill="${c}"/><path d="M${x-3} ${y+4}q3 3 6 0" stroke="${c}" stroke-width="1.7" fill="none" stroke-linecap="round"/>`;
 const PIX_BASE={E:'#2a1020',M:'#c2185b',C:'#ff8fa8',W:'#ffffff'};
 function pix(rows,pal){const P=Object.assign({},PIX_BASE,pal);let r='';rows.forEach((row,y)=>{let x=0;while(x<16){const c=row[x];let n=1;while(x+n<16&&row[x+n]===c)n++;if(c!=='.')r+=`<rect x="${x}" y="${y}" width="${n}" height="1" fill="${P[c]}"/>`;x+=n}});return `<g transform="scale(3)" shape-rendering="crispEdges">${r}</g>`}
 const XAV_ROWS=['................', '.......RR.......', '....YYYYYYYY....', '...YYYYYYYYYY...', 'KKKKYYYYYYYYYYH.', '.HHhSESSSSESHHH.', '.HHHSSSSSSSSHHL.', '..HHCSSMMSSCHH..', '.LHHSSSSSSSSHHL.', '..L..SSSSSS..L..', '.....TTTTTT.....', '....TTTTTTTT....', 'DBBBBBBBBBBBBBBD', '...TTTTTTTTTT...', '...JJJJJJJJJJ...', '....SS....SS....'],XAV_PAL={H:'#8a5a2b',h:'#c99a5a',L:'#e8c27a',S:'#f5cba7',T:'#3d1f5c',J:'#2a1442',B:'#e9a650',D:'#8a4a14',Y:'#e03131',R:'#a61e1e',K:'#a61e1e'};
 const KIDS={gummy:[['................', '................', '....HHHHHHHH....', 'PP.HHHHHHHHHH.PP', '.HHHSSSSSSSSHHH.', '.HHHSESSSSESHHH.', '.HH.SSSSSSSS.HH.', '....CSSMMSSC....', '....SSSSSSSS....', '.....SSSSSS.....', '.....TTTTTT.....', '....TTTTTTTT.WW.', '...TTTTTTTTTWWP.', '..TTTTTTTTTTTW..', '.TTTTTTTTTTTT...', '....SS....SS....'],{H:'#8a5a2b',S:'#f5cba7',T:'#ff7aa8',P:'#ff4f8b'}],lolly:[XAV_ROWS,XAV_PAL],fudge:[['......HhHH......', '.....hHHhHH.....', '......HHhH......', '.......PP.......', '...HHHHHHHHHH...', '...HSSSSSSSSH...', '...HSESSSSESH...', '....CSSMMSSC....', '....SSSSSSSS....', '.....SSSSSS.....', '.....TTTTTT.....', '....TTTTTTTTWW..', '...TTTTTTTTTWPW.', '...TTTTTTTTTWWW.', '...TTTTTTTTTT...', '....SS....SS....'],{H:'#1a1210',h:'#3d2b24',S:'#c68a5e',T:'#ffd23f',P:'#ff4f8b'}],choc:[['................', '................', '....HHHHHHHH....', '...HHHHHHHHHH...', '...HSSSSSSSSH...', '....SESSSSES....', '....SSSSSSSS....', '....CSSMMSSC....', '....SSSSSSSS....', '.....SSSSSS....G', '.....TTTTTT...GG', '....TTTTTTTT.BG.', '...TTTTTTTTTB...', '...TTTTTTTTTT...', '...TTTTTTTTTT...', '....SS....SS....'],{H:'#2a1a12',S:'#b97a52',T:'#2fc79c',G:'#a9b4c2',B:'#6b7785'}]};
-const BOTS={
- gummy:pix(...KIDS.gummy),
- lolly:pix(...KIDS.lolly),
- fudge:pix(...KIDS.fudge),
- choc:pix(...KIDS.choc),
- mine:pix(['................', '......YYYY......', '.....YYWWYY.....', '....YYYYYYYY....', '...YYYYYYYYYY...', '....SSSSSSSS....', '....SESSSSES....', '....SSSSSSSS.GGG', '....CSSMMSSC..BG', '.....SSSSSS..B..', '.....OOOOOO.B...', '....OOOOOOOB....', '...OOOOOOOBOO...', '...OOOOOOOOOO...', '...OOOOOOOOOO...', '....kk....kk....'],{Y:'#ffd23f',S:'#f5cba7',O:'#2f7fb5',G:'#a9b4c2',B:'#8a4a14',k:'#3a2a24'}),
- planet:pix(['..W.............', '......PPPP....W.', '....PPPPPPPP....', '...PPPPPPPPPP...', '...PPpPPPPPPP...', '..PPPePPPPePPP..', '..PPPPPPPPPPPP..', 'RRPPPPMMMMPPPPRR', '.RRRPPPPPPPPRRR.', '...RRRRRRRRRR...', '...PPPPPPPPPP...', '....PPPPPPPP....', '......PPPP......', '................', '.W..........W...', '................'],{P:'#b48cff',p:'#d6c2ff',e:'#2a1020',R:'#ff7aa8',M:'#7a1f3d'}),
- cloud:pix(['................', '................', '......WWWW......', '....WWWWWWWW....', '..WWWWWWWWWWWW..', '.WWWWEWWWWEWWWW.', 'WWWWWWWWWWWWWWWW', 'WWWWCWWMMWWCWWWW', '.wwwwwwwwwwwwww.', '..PwwwPwwwwPww..', '..P...P....P....', '..P...P....P....', '......P.........', '................', '................', '................'],{w:'#e3e8ef',P:'#ff7aa8'}),
- cane:pix(['................', '.....GGGGGG.....', '...GGGGGGGGGG...', '..GGGOGGGGGGGG..', '.GGGGGGGGGOGGGG.', '.GGGGEGGGGEGGGG.', '.GGGGGGGGGGGGGG.', '.GGOGGGMMGGGGGG.', '..GGGGGGGGGGOG..', '...GGGGGGGGGG...', '......BBBB......', '......BBBB......', '......BBBB......', '.....BBBBBB.....', '....BBB..BBB....', '................'],{G:'#2fc79c',O:'#e9a650',B:'#8a4a14'}),
- volcano:pix(['......JJ........', '.....JJJJ..J....', '......JJ........', '......VJJV......', '.....VVJJVV.....', '.....VVVJVV.....', '....VVVVVVVV....', '....VVeVVeVV....', '...VVVVVVVVVV...', '...VVVVMMVVVVV..', '..VVVVVVVVVVVV..', '..VVVVVVVVVVVVV.', '.VVVVVVVVVVVVVV.', '.VVVVVVVVVVVVVVV', 'VVVVVVVVVVVVVVVV', '................'],{J:'#e03131',V:'#8a5a3a',e:'#ffe9b0',M:'#ff8fa8'}),
- galaxy:pix(['................', '.Y....NNNN....Y.', '.....NNNNNN.....', '....NNbbbbNN....', '...NNbNNNNbNN...', '...NbNeNNeNbN...', '..NNbNNNNNNbNN..', '..NNbNNMMNNbNN..', '..NNNbNNNNbNNN..', '...NNNbbbbNNN...', '....NNNNNNNN....', '.....NNNNNN.....', '................', '.Y...........Y..', '......Y.........', '................'],{N:'#3b2a8a',b:'#5ec8ff',e:'#ffffff',Y:'#fff3a0',M:'#ff8fa8'}),
+const SPR={
+ gummy:KIDS.gummy,
+ lolly:KIDS.lolly,
+ fudge:KIDS.fudge,
+ choc:KIDS.choc,
+ mine:[["................", ".....HHHHHH.....", "....HHHHHHHH....", "...HHHHHHHHHH...", "...HHSSSSSSHH...", "...HSESSSSESH...", "...HSSSSSSSSH...", "...HHCSMMSCHH...", "...HH.SSSS.HH...", ".....TTWWTT.P.Y.", "....TTTWWTTTGGGG", "....TTTWWTTTSS..", "....TTTTTTTT....", "....KKKKKKKK....", "....KKKKKKKK....", ".....SS..SS....."],{H:'#6b4226',S:'#f5cba7',T:'#2a9d8f',W:'#ffffff',K:'#3b4a6b',G:'#a9b4c2',P:'#ff7aa8',Y:'#ffd23f'} ],
+ planet:[['..W.............', '......PPPP....W.', '....PPPPPPPP....', '...PPPPPPPPPP...', '...PPpPPPPPPP...', '..PPPePPPPePPP..', '..PPPPPPPPPPPP..', 'RRPPPPMMMMPPPPRR', '.RRRPPPPPPPPRRR.', '...RRRRRRRRRR...', '...PPPPPPPPPP...', '....PPPPPPPP....', '......PPPP......', '................', '.W..........W...', '................'],{P:'#b48cff',p:'#d6c2ff',e:'#2a1020',R:'#ff7aa8',M:'#7a1f3d'} ],
+ cloud:[['................', '................', '......WWWW......', '....WWWWWWWW....', '..WWWWWWWWWWWW..', '.WWWWEWWWWEWWWW.', 'WWWWWWWWWWWWWWWW', 'WWWWCWWMMWWCWWWW', '.wwwwwwwwwwwwww.', '..PwwwPwwwwPww..', '..P...P....P....', '..P...P....P....', '......P.........', '................', '................', '................'],{w:'#e3e8ef',P:'#ff7aa8'} ],
+ cane:[['................', '.....GGGGGG.....', '...GGGGGGGGGG...', '..GGGOGGGGGGGG..', '.GGGGGGGGGOGGGG.', '.GGGGEGGGGEGGGG.', '.GGGGGGGGGGGGGG.', '.GGOGGGMMGGGGGG.', '..GGGGGGGGGGOG..', '...GGGGGGGGGG...', '......BBBB......', '......BBBB......', '......BBBB......', '.....BBBBBB.....', '....BBB..BBB....', '................'],{G:'#2fc79c',O:'#e9a650',B:'#8a4a14'} ],
+ volcano:[['......JJ........', '.....JJJJ..J....', '......JJ........', '......VJJV......', '.....VVJJVV.....', '.....VVVJVV.....', '....VVVVVVVV....', '....VVeVVeVV....', '...VVVVVVVVVV...', '...VVVVMMVVVVV..', '..VVVVVVVVVVVV..', '..VVVVVVVVVVVVV.', '.VVVVVVVVVVVVVV.', '.VVVVVVVVVVVVVVV', 'VVVVVVVVVVVVVVVV', '................'],{J:'#e03131',V:'#8a5a3a',e:'#ffe9b0',M:'#ff8fa8'} ],
+ galaxy:[['................', '.Y....NNNN....Y.', '.....NNNNNN.....', '....NNbbbbNN....', '...NNbNNNNbNN...', '...NbNeNNeNbN...', '..NNbNNNNNNbNN..', '..NNbNNMMNNbNN..', '..NNNbNNNNbNNN..', '...NNNbbbbNNN...', '....NNNNNNNN....', '.....NNNNNN.....', '................', '.Y...........Y..', '......Y.........', '................'],{N:'#3b2a8a',b:'#5ec8ff',e:'#ffffff',Y:'#fff3a0',M:'#ff8fa8'} ],
 };
-let crewKey='';
+const GOLDKEYS={planet:['P'],cloud:['P'],cane:['G'],volcano:['J'],galaxy:['b']};
+function goldPal(id,pal){const p=Object.assign({},pal);if(p.H){p.H='#ffc61a';p.h='#fff1a0';if(p.L)p.L='#fffbe0'}(GOLDKEYS[id]||[]).forEach(k=>p[k]='#ffc61a');return p}
+function flamesAt(cx,cy,r1,r2,n){let d='';for(let i=0;i<n*2;i++){const a=Math.PI*i/n-Math.PI/2,up=Math.max(0,-Math.sin(a)),r=i%2?r1:r2+up*7;d+=(i?'L':'M')+(cx+Math.cos(a)*r).toFixed(1)+' '+(cy+Math.sin(a)*r).toFixed(1)}return d+'Z'}
+const SS_AURA=`<g class="ssAura"><path d="${flamesAt(24,28,15,22,11)}" fill="#ffd23f" opacity=".75"/><path d="${flamesAt(24,28,12,17,11)}" fill="#fff3a0" opacity=".7"/></g>`;
+const SS_SPARK='<rect x="5" y="9" width="2" height="2" fill="#fff"/><rect x="41" y="14" width="2" height="2" fill="#fff"/><rect x="38" y="3" width="2" height="2" fill="#fff7c2"/>';
+const BOTS={},BOTS_G={};
+Object.keys(SPR).forEach(id=>{const [rows,pal]=SPR[id];BOTS[id]=pix(rows,pal);BOTS_G[id]=SS_AURA+pix(rows,goldPal(id,pal))+SS_SPARK});
+const isGold=id=>(s.owned[id]||0)>=100,botSvg=id=>isGold(id)?BOTS_G[id]:BOTS[id];
+let crewKey=null,goldFlash=null;
 function renderCrew(){
   const own=SHOP.filter(b=>s.owned[b.id]);const key=own.map(b=>b.id+s.owned[b.id]).join();if(key===crewKey)return;crewKey=key;
-  $('crew').innerHTML=own.length?own.map((b,i)=>`<div class="bot" data-bot="${b.id}" title="${b.name} x${s.owned[b.id]}"><svg viewBox="0 0 48 48" aria-hidden="true" style="animation-delay:-${(i*0.23).toFixed(2)}s">${BOTS[b.id]}</svg><b>${fmt(s.owned[b.id])}</b></div>`).join(''):'<div class="crewEmpty">Hire helpers in the bakery and they will work here</div>';
+  $('crew').innerHTML=own.length?own.map((b,i)=>`<div class="bot${isGold(b.id)?' ss':''}${b.id===goldFlash?' powerup':''}" data-bot="${b.id}" title="${b.name}${isGold(b.id)?' (Golden form)':''} x${s.owned[b.id]}"><svg viewBox="0 0 48 48" aria-hidden="true" style="animation-delay:-${(i*0.23).toFixed(2)}s">${botSvg(b.id)}</svg><b>${fmt(s.owned[b.id])}</b></div>`).join(''):'<div class="crewEmpty">Hire helpers in the bakery and they will work here</div>';
   paintShout();
 }
 const botRate=b=>(s.owned[b.id]||0)*b.rate*itemMult(b.id)*(1+s.skills.luck*0.15)*globalMult()*boost()*frenzy();
@@ -513,10 +575,10 @@ function renderRewards(){
 }
 document.querySelector('.side').addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
-  if(t.dataset.buy){const b=SHOP.find(x=>x.id===t.dataset.buy),c=cost(b);if(s.candy>=c){s.candy-=c;s.owned[b.id]=(s.owned[b.id]||0)+1;SFX.buy();renderShop();renderUpgrades();render()}}
+  if(t.dataset.buy){const b=SHOP.find(x=>x.id===t.dataset.buy),c=cost(b);if(s.candy>=c){s.candy-=c;const was=s.owned[b.id]||0;s.owned[b.id]=was+1;SFX.buy();if(was<100&&s.owned[b.id]>=100){goldFlash=b.id;setTimeout(()=>{SFX.power();toast(b.name+' powered up into Golden form! x3 doughnuts')},150);setTimeout(()=>{goldFlash=null;crewKey=null;renderCrew()},1400)}renderShop();renderUpgrades();render()}}
   if(t.dataset.upg){const u=UPG.find(x=>x.id===t.dataset.upg);if(u&&!has(u.id)&&s.candy>=u.cost){s.candy-=u.cost;s.upgrades[u.id]=true;SFX.skill();toast(u.name+' bought!');renderUpgrades(true);renderShop();render();save()}}
   if(t.dataset.skinid){const k=SKINS.find(x=>x.id===t.dataset.skinid);if(!k)return;
-    if(!s.skinsOwned[k.id]){if(s.level<k.lvl||s.candy<k.cost)return;s.candy-=k.cost;s.skinsOwned[k.id]=true;toast(k.name+' unlocked! +5% all doughnuts')}
+    if(!s.skinsOwned[k.id]){if(!skOpen(k)||s.candy<k.cost)return;s.candy-=k.cost;s.skinsOwned[k.id]=true;toast(k.name+' unlocked! +5% all doughnuts')}
     s.skin=k.id;applySkin();SFX.power();renderSkins(true);render();save()}
   if(t.dataset.skill){const k=SKILLS.find(x=>x.id===t.dataset.skill);if(s.sp>0&&s.skills[k.id]<k.max){s.sp--;s.skills[k.id]++;SFX.skill();toast(k.name+' is now level '+s.skills[k.id]);renderSkills();renderShop();render()}}
   if(t.dataset.claim){const i=+t.dataset.claim;if(s.claimed[i]||s.play<REWARDS[i].min*60)return;
@@ -536,14 +598,17 @@ function render(){
   const bc=$('boostChip');bc.hidden=s.boostLeft<=0;bc.textContent='Sugar rush x2 · '+time(s.boostLeft);$('candyBtn').classList.toggle('boost',s.boostLeft>0);
   stage.classList.toggle('frenzy',s.frenzyLeft>0);$('turboChip').hidden=!turbo;
   const fc=$('frenzyChip');fc.hidden=s.frenzyLeft<=0;fc.textContent='Frenzy x7 · '+time(s.frenzyLeft);
-  document.querySelectorAll('[data-skinid]').forEach(b=>{const k=SKINS.find(x=>x.id===b.dataset.skinid);if(!s.skinsOwned[k.id])b.disabled=s.level<k.lvl||s.candy<k.cost});
+  document.querySelectorAll('[data-skinid]').forEach(b=>{const k=SKINS.find(x=>x.id===b.dataset.skinid);if(!s.skinsOwned[k.id])b.disabled=!skOpen(k)||s.candy<k.cost});
+  const sk=SKINS.find(x=>x.id===s.skin);if(sk&&sk.rainbow){const hue=(performance.now()/12)%360,cb=$('candyBtn');cb.style.setProperty('--st',`hsl(${hue} 95% 68%)`);cb.style.setProperty('--aura',`hsl(${(hue+120)%360} 95% 72%)`);cb.style.setProperty('--w1',`hsl(${(hue+200)%360} 90% 70%)`)}
   document.querySelectorAll('[data-upg]').forEach(b=>{const u=UPG.find(x=>x.id===b.dataset.upg);b.disabled=!u||s.candy<u.cost});
   const rg=rbGain();$('rbHave').textContent=s.crystals||0;$('rbBonus').textContent=(s.crystals?'(+'+(s.crystals*10)+'% doughnuts)':'')+(s.rebirths?' · taps x'+fmt(rbTap()):'');
   $('rbCount').textContent=s.rebirths?'Reborn '+s.rebirths+' time'+(s.rebirths===1?'':'s'):'Not reborn yet';
   $('rbNext').textContent=rg>0?'Rebirth now: taps x'+fmt(rbTap()*2)+' and +'+rg+' crystal'+(rg===1?'':'s')+' · next crystal at '+fmt(Math.pow(rg+1,2)*1e9)+' baked this run':'Bake '+fmt(1e9)+' doughnuts this run to rebirth and double your taps ('+fmt(s.runTotal||0)+' so far)';
-  $('rbBtn').disabled=rg<1;const rb=s.rebirths||0;$('bossBtn').disabled=rb<5;$('slayChip').hidden=!s.bossWins;
+  $('rbBtn').disabled=rg<1;$('nukeBtn').disabled=(s.rebirths||0)<10;$('testChip').hidden=!s.testMode;const nc=$('nukeChip');nc.hidden=!s.nukes;nc.textContent='Nukes launched: '+(s.nukes||0);
+  $('nukeDesc').textContent=(s.rebirths||0)<10?'Unlocks at 10 rebirths ('+(s.rebirths||0)+'/10). It destroys everything.':'Destroys the whole bakery. Everything. There is no undo.';
+const rb=s.rebirths||0;$('bossBtn').disabled=rb<5;$('slayChip').hidden=!s.bossWins;
   $('bossDesc').textContent=rb<5?'Reach 5 rebirths to unlock this fight ('+rb+'/5)':s.bossWins?'Defeated '+s.bossWins+' time'+(s.bossWins===1?'':'s')+'. Fight again for +1 sugar crystal.':'3 phases, 3 lives each. Win for +3 sugar crystals and the Emperor Slayer title!';
-const cc=$('crysChip');cc.hidden=!s.rebirths&&!s.crystals;cc.textContent='Rebirth: taps x'+fmt(rbTap())+' · +'+((s.crystals||0)*10)+'%';
+const cc=$('crysChip');cc.hidden=!s.rebirths&&!s.crystals;cc.textContent='Rebirth: taps x'+fmt(rbTap())+(s.crystals?' · +'+(s.crystals*10)+'%':'');
   $('round').textContent=s.round;$('playT').textContent=time(s.play);
   document.querySelectorAll('[data-buy]').forEach(b=>{b.disabled=s.candy<cost(SHOP.find(x=>x.id===b.dataset.buy))});
 }
@@ -561,7 +626,7 @@ function teacherShow(){tOn=true;tAge=0;tMode=Math.random()<0.4?'slant':'sorry';t
   if(tMode==='sorry'){try{$('tSorry').focus({preventScroll:true})}catch(e){}}}
 function teacherHide(){tOn=false;$('teacher').hidden=true;tIn=180+Math.random()*180}
 function teacherTake(moved){const own=SHOP.filter(b=>s.owned[b.id]);teacherHide();if(!own.length)return;const b=own[Math.floor(Math.random()*own.length)];s.owned[b.id]--;
-  const kid=SHOP.indexOf(b)<4,pre=moved?'You moved! ':'';toast(pre+(kid?'Mrs Crumb sent '+b.name+' to detention! -1 '+b.name:'Mrs Crumb confiscated 1 '+b.name+'!'));SFX.sad();renderShop();renderUpgrades();render();save()}
+  const kid=SHOP.indexOf(b)<4,pre=moved?'You moved! ':'';toast(pre+(b.id==='mine'?'Mrs Crumb sent Mrs. Usher on a tea break! -1 Mrs. Usher':kid?'Mrs Crumb sent '+b.name+' to detention! -1 '+b.name:'Mrs Crumb confiscated 1 '+b.name+'!'));SFX.sad();renderShop();renderUpgrades();render();save()}
 function teacherTick(dt){if(tOn){tAge+=dt;tLeft-=dt;$('tTime').style.width=Math.max(0,tLeft/tMax*100)+'%';
     if(tLeft<=0){if(tMode==='slant'){teacherHide();const amt=Math.max(100,perSec()*30);gain(amt);toast('Great sitting! +'+fmt(amt)+' doughnuts');SFX.level();render();save()}else teacherTake(false)}return}
   if(!SHOP.some(b=>s.owned[b.id]))return;tIn-=dt;if(tIn<=0)teacherShow()}
@@ -663,7 +728,7 @@ const MG=[
      if(caught>=15)return end(true);if(hits>=3)return end(false);raf=requestAnimationFrame(loop)};
    raf=requestAnimationFrame(loop);mgClean.push(()=>cancelAnimationFrame(raf));mgTime(20,()=>end(caught>=15))}},
  {name:'Doughnut Memory',how:'Flip the cards to find all 6 matching doughnut pairs in 40 seconds.',start(area,end){
-   const deck=SKINS.concat(SKINS).map(k=>k.id).sort(()=>Math.random()-0.5);let open=[],matched=0,lock=false;
+   const six=SKINS.slice(0,6),deck=six.concat(six).map(k=>k.id).sort(()=>Math.random()-0.5);let open=[],matched=0,lock=false;
    area.innerHTML='<div class="mgGrid4">'+deck.map((id,i)=>`<button class="mgC" data-i="${i}" aria-label="Hidden card"></button>`).join('')+'</div><div class="mgScore" id="mgSc">Pairs 0/6</div>';
    area.querySelector('.mgGrid4').addEventListener('click',e=>{const b=e.target.closest('.mgC');if(!b||lock||b.classList.contains('up'))return;
      b.classList.add('up');b.innerHTML=skinIco(SKINS.find(k=>k.id===deck[b.dataset.i]));open.push(b);SFX.zap();
@@ -701,7 +766,7 @@ const MG=[
    play()}}];
 function mgCleanAll(){mgClean.forEach(f=>{try{f()}catch(e){}});mgClean=[]}
 function mgOpen(helperId){mgOn=true;mgDone=false;let g;do{g=Math.random()*MG.length|0}while(g===mgLast&&MG.length>1);mgLast=g;const b=SHOP.find(x=>x.id===helperId);
-  $('mgWho').innerHTML=BOTS[helperId];$('mgTitle').textContent=MG[g].name;$('mgSub').textContent=b.name+' needs your help! Win for a free upgrade.';
+  $('mgWho').innerHTML=botSvg(helperId);$('mgTitle').textContent=MG[g].name;$('mgSub').textContent=b.name+' needs your help! Win for a free upgrade.';
   $('mgArea').innerHTML='<p>'+MG[g].how+'</p>';$('mgBarW').hidden=true;$('mgGo').textContent='Start';$('mgGo').hidden=false;$('mgSkip').hidden=false;mgPhase='intro';$('mg').dataset.g=g;$('mg').hidden=false;SFX.power()}
 function mgReward(){const av=UPG.filter(u=>!has(u.id)&&u.req()).sort((a,b)=>a.cost-b.cost);
   if(av.length){s.upgrades[av[0].id]=true;return 'Free upgrade: '+av[0].name+'!'}
@@ -1020,6 +1085,148 @@ bscv.addEventListener('pointermove',e=>{if(bsPtr)bsPtr=bsXY(e)});
 ['pointerup','pointercancel'].forEach(n=>bscv.addEventListener(n,()=>{bsPtr=null}));
 $('bossBtn').addEventListener('click',bsOpen);$('bsQuit').addEventListener('click',bsClose);$('bsLeave').addEventListener('click',bsClose);
 $('bsRetry').addEventListener('click',()=>{if(BS){bsPhase(BS.phase);SFX.power()}});
+/* ---------- the doughnut nuke ---------- */
+let nukeOn=false,nkInt=null;
+function nkMute(){if(AU.ctx&&AU.tb){AU.tb.gain.setTargetAtTime(0,AU.ctx.currentTime,0.05)}mTrack='__nuke'}
+function nkBoomSnd(){if(!AU.ctx||!AU.sfx||!AU.noise)return;const c=AU.ctx,t=c.currentTime,n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();n.buffer=AU.noise;n.loop=true;
+  f.type='lowpass';f.frequency.setValueAtTime(1400,t);f.frequency.exponentialRampToValueAtTime(60,t+3.5);g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(0.001,t+4);n.connect(f);f.connect(g);g.connect(AU.sg);n.start(t);n.stop(t+4.1);
+  const o=c.createOscillator(),og=c.createGain();o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(22,t+2.5);og.gain.setValueAtTime(0.9,t);og.gain.exponentialRampToValueAtTime(0.001,t+3);o.connect(og);og.connect(AU.sg);o.start(t);o.stop(t+3.1)}
+function nkStart(){nukeOn=true;nkMute();$('nuke').hidden=false;$('nkCount').hidden=false;$('nkEnd').hidden=true;let n=5;$('nkNum').textContent=n;
+  const beep=()=>{if(AU.sfx&&AU.ctx){tone(660,0.3,'square',0.12);tone(880,0.3,'square',0.12,AU.ctx.currentTime+0.4)}};beep();
+  nkInt=setInterval(()=>{n--;if(n>0){$('nkNum').textContent=n;beep()}else{clearInterval(nkInt);nkBoom()}},1000)}
+function nkAbortNow(){clearInterval(nkInt);$('nuke').hidden=true;nukeOn=false;toast('Nuke aborted. Phew!');last=performance.now()}
+function nkBoom(){$('nkCount').hidden=true;
+  const st={total:s.total,clicks:s.clicks,rebirths:s.rebirths||0,boss:s.bossWins||0},n=(s.nukes||0)+1;
+  const tm=s.testMode;s=fresh();s.nukes=n;if(tm)s.testMode=true;save();
+  nkBoomSnd();$('nkFlash').classList.add('go');$('nkCloud').classList.add('go');document.body.classList.add('nkShake');
+  const parts=[...document.querySelectorAll('.wrap h1,.count,.candyBtn,.bot,.lvl,.chips,.panel,.foot,.janitor')];
+  parts.forEach((el,i)=>{el.style.transition='transform 1.8s cubic-bezier(.55,0,1,.45),opacity 1.8s';el.style.transitionDelay=(0.3+Math.random()*0.9)+'s';
+    el.style.transform=`translate(${(Math.random()-0.5)*300}px,130vh) rotate(${(Math.random()-0.5)*160}deg)`;el.style.opacity='0'});
+  setTimeout(()=>{document.body.classList.remove('nkShake');
+    $('nkRoll').innerHTML=`<h3>THE BAKERY IS GONE</h3><div>You nuked Xavier's Doughnut Clicker.</div>
+      <h4>Final stats</h4><div>Doughnuts baked: ${fmt(st.total)}</div><div>Taps: ${fmt(st.clicks)}</div><div>Rebirths: ${st.rebirths}</div><div>Veggie Emperor defeated: ${st.boss} time${st.boss===1?'':'s'}</div><div>Nukes launched: ${n}</div>
+      <h4>Starring</h4><div>Melody, on icing</div><div>Xavier, on dough</div><div>Atarah, on sprinkles</div><div>Dominik, on the fryer</div>
+      <h4>Also starring</h4><div>Mrs Crumb as the teacher</div><div>The janitor and his two dogs</div><div>The Veggie Emperor as himself</div><div>Every golden doughnut you caught</div>
+      <h4>Made for</h4><div>Xavier</div><h3 style="margin-top:40px">THE END...?</h3>`;
+    $('nkEnd').hidden=false},4600)}
+function nkRestartNow(){document.querySelectorAll('[style*="130vh"]').forEach(el=>{el.style.transition='none';el.style.transform='';el.style.opacity='';el.style.transitionDelay=''});
+  $('nkFlash').classList.remove('go');$('nkCloud').classList.remove('go');$('nuke').hidden=true;nukeOn=false;
+  crewKey=null;shoutId=null;renderShop();renderSkills();renderRewards();renderUpgrades(true);applySkin();renderSkins(true);render();last=performance.now();
+  toast('A brand new bakery. Nukes launched: '+s.nukes);SFX.power()}
+$('nukeBtn').addEventListener('click',()=>{if((s.rebirths||0)>=10)$('nkModal').classList.add('open')});
+$('nkNo').addEventListener('click',()=>$('nkModal').classList.remove('open'));
+$('nkYes').addEventListener('click',()=>{$('nkModal').classList.remove('open');if((s.rebirths||0)>=10)nkStart()});
+$('nkAbort').addEventListener('click',nkAbortNow);$('nkRestart').addEventListener('click',nkRestartNow);
+/* ---------- secret test mode: triple-tap the g ---------- */
+const BKEY='candyClickerBackup';
+function testToggle(){
+  if(!s.testMode){try{localStorage.setItem(BKEY,JSON.stringify(s))}catch(e){toast('Could not back up your game, so test mode is off');return}
+    const keep=s.skin,nk=s.nukes||0,all=(arr,v)=>Object.fromEntries(arr.map(x=>[x.id,v]));
+    s=Object.assign(fresh(),{candy:1e15,total:1e15,runTotal:1e12,level:30,sp:10,skills:{finger:10,crit:10,rush:10,luck:10},owned:all(SHOP,50),upgrades:all(UPG,true),skinsOwned:all(SKINS,true),skin:keep,crystals:20,rebirths:10,nukes:nk,testMode:true});
+    toast('Test mode ON: everything unlocked. Triple-tap the g again to get your real game back')}
+  else{let back=null;try{back=JSON.parse(localStorage.getItem(BKEY))}catch(e){}
+    s=Object.assign(fresh(),back||{});delete s.testMode;try{localStorage.removeItem(BKEY)}catch(e){}
+    toast(back?'Test mode OFF: your real game is back':'Test mode OFF: no backup was found, so this is a fresh game')}
+  save();crewKey=null;shoutId=null;renderShop();renderSkills();renderRewards();renderUpgrades(true);applySkin();renderSkins(true);render();SFX.power()}
+let gTaps=[];
+$('secretG').addEventListener('click',e=>{e.stopPropagation();const n=performance.now();gTaps=gTaps.filter(t=>n-t<900);gTaps.push(n);if(gTaps.length>=3){gTaps=[];testToggle()}});
+/* ---------- secret: slime sports (triple-tap the D) ---------- */
+const SW=300,SH=150,GR=130,GW=22,GY=96,BR_=4.5,SDT=1/120,sccv=$('scCv'),scg=sccv.getContext('2d');
+const MODES={soccer:{name:'Soccer',to:5,unit:'goals',g:330,max:330},basket:{name:'Basketball',to:10,unit:'points',g:330,max:320},volley:{name:'Volleyball',to:7,unit:'points',g:230,max:270}};
+const PUS={big:{l:'B',n:'Big slime',c:'#ff9f1c'},fast:{l:'F',n:'Speed boost',c:'#5ec8ff'},jump:{l:'J',n:'Super jump',c:'#2fc79c'},mini:{l:'M',n:'Shrink ray',c:'#b48cff'},freeze:{l:'Z',n:'Freeze',c:'#d0ebff'}};
+const NET={x:148,y:92,w:4},HOOP={y:70,bb:[{x:9,y:46,w:3,h:32},{x:288,y:46,w:3,h:32}],rim:[[13,34],[287,266]]};
+let soccerOn=false,SC=null,scRaf=0,scLast=0,scAcc=0,scKeys={},scPowers=true,scMode='soccer';
+const scl=(a,v,b)=>Math.max(a,Math.min(b,v));
+function scNewMatch(mode){scMode=mode||scMode;const M=MODES[scMode];
+  SC={mode:scMode,M,p:[{x:75,y:GR,vx:0,vy:0,r:15,c:'#ff7aa8',d:'#e2306f',name:'Pink',keys:['a','s','d'],eye:1,fx:{}},{x:225,y:GR,vx:0,vy:0,r:15,c:'#2fc79c',d:'#1b8e6d',name:'Mint',keys:['j','k','l'],eye:-1,fx:{}}],
+    score:[0,0],state:'ready',t:1.2,banner:M.name+'!',parts:[],pu:null,puT:5,next:Math.random()<0.5?0:1};
+  scReset();scHud();$('scGoalT').textContent=M.name+' · first to '+M.to+' '+M.unit;$('scEnd').hidden=true;$('scMenu').hidden=true;$('scPuLine').textContent=scPowers?'Power-ups are on':'';
+  scLast=performance.now();scAcc=0;cancelAnimationFrame(scRaf);scRaf=requestAnimationFrame(scLoop)}
+function scReset(){const S=SC;S.p[0].x=75;S.p[1].x=225;S.p.forEach(p=>{p.y=GR;p.vx=0;p.vy=0});
+  if(S.mode==='volley')S.ball={x:S.next?225:75,y:40,vx:0,vy:0};else S.ball={x:150,y:40,vx:(Math.random()<0.5?-1:1)*25,vy:0}}
+function scHud(){$('scS0').textContent=SC.score[0];$('scS1').textContent=SC.score[1]}
+function scScore(who,inc,text){const S=SC,b=S.ball;S.score[who]+=inc;scHud();S.state='goal';S.t=1.6;S.banner=text;S.next=who;SFX.claim();
+  for(let i=0;i<24;i++)S.parts.push({x:scl(4,b.x,SW-4),y:scl(4,b.y,SH-4),vx:(Math.random()-0.5)*220,vy:-Math.random()*200,l:0.8,c:i%2?S.p[who].c:'#ffd23f'});
+  if(S.score[who]>=S.M.to){S.state='over';setTimeout(()=>{if(!SC)return;$('scEndT').textContent=S.p[who].name+' wins!';$('scEndM').textContent=S.M.name+' final score: Pink '+S.score[0]+' – '+S.score[1]+' Mint';$('scEnd').hidden=false;SFX.level()},1200)}}
+function circRect(b,x,y,w,hh,e){const cx=scl(x,b.x,x+w),cy=scl(y,b.y,y+hh),dx=b.x-cx,dy=b.y-cy,d=Math.hypot(dx,dy);
+  if(d===0){b.y=y-BR_;b.vy=-Math.abs(b.vy);return}if(d<BR_){const nx=dx/d,ny=dy/d;b.x=cx+nx*BR_;b.y=cy+ny*BR_;const vn=b.vx*nx+b.vy*ny;if(vn<0){b.vx-=(1+e)*vn*nx;b.vy-=(1+e)*vn*ny}}}
+function circPt(b,px,py,e){circRect(b,px,py,0,0,e)}
+function scPower(p,o){const S=SC,k=S.pu.type;
+  if(k==='big')p.fx.big=8;else if(k==='fast')p.fx.fast=8;else if(k==='jump')p.fx.jump=8;else if(k==='mini')o.fx.mini=7;else o.fx.freeze=2.5;
+  $('scPuLine').textContent=p.name+' got '+PUS[k].n+(k==='mini'||k==='freeze'?' on '+o.name+'!':'!');S.pu=null;S.puT=7+Math.random()*5;arp([79,84,88,91],0.05,'triangle',0.2,0.12)}
+function scStep(){const S=SC,b=S.ball,M=S.M;S.parts.forEach(q=>{q.vy+=300*SDT;q.x+=q.vx*SDT;q.y+=q.vy*SDT;q.l-=SDT});S.parts=S.parts.filter(q=>q.l>0);
+  if(S.state==='ready'||S.state==='goal'){S.t-=SDT;if(S.t<=0){if(S.state==='goal')scReset();S.state='play'}if(S.state!=='goal')return}
+  if(S.state==='over')return;
+  S.p.forEach((p,i)=>{for(const k in p.fx)p.fx[k]=Math.max(0,p.fx[k]-SDT);p.r=15*(p.fx.big>0?1.5:1)*(p.fx.mini>0?0.65:1);
+    const [L,J,Rt]=p.keys,frozen=p.fx.freeze>0,dir=frozen?0:(scKeys[Rt]?1:0)-(scKeys[L]?1:0);p.vx=dir*125*(p.fx.fast>0?1.6:1);
+    if(!frozen&&scKeys[J]&&p.y>=GR)p.vy=-235*(p.fx.jump>0?1.35:1);
+    p.vy+=520*SDT;p.x+=p.vx*SDT;p.y+=p.vy*SDT;if(p.y>GR){p.y=GR;p.vy=0}
+    if(S.mode==='volley')p.x=i===0?scl(p.r,p.x,NET.x-p.r):scl(NET.x+NET.w+p.r,p.x,SW-p.r);else p.x=scl(p.r,p.x,SW-p.r)});
+  if(S.state!=='play')return;
+  if(scPowers){if(!S.pu){S.puT-=SDT;if(S.puT<=0){const ks=Object.keys(PUS);S.pu={type:ks[Math.random()*ks.length|0],x:30+Math.random()*240,y:55+Math.random()*45,life:9}}}
+    else{S.pu.life-=SDT;if(S.pu.life<=0){S.pu=null;S.puT=5}else S.p.forEach((p,i)=>{if(S.pu&&Math.hypot(p.x-S.pu.x,p.y-p.r*0.5-S.pu.y)<p.r*0.8+6)scPower(p,S.p[1-i])})}}
+  const py=b.y;b.vy+=M.g*SDT;b.x+=b.vx*SDT;b.y+=b.vy*SDT;
+  if(b.y<BR_&&S.mode!=='basket'){b.y=BR_;b.vy=Math.abs(b.vy)}
+  if(b.x<BR_){b.x=BR_;b.vx=Math.abs(b.vx)*0.8}if(b.x>SW-BR_){b.x=SW-BR_;b.vx=-Math.abs(b.vx)*0.8}
+  if(S.mode==='volley'){circRect(b,NET.x,NET.y,NET.w,GR-NET.y,0.6);if(b.y>GR-BR_){scScore(b.x<SW/2?1:0,1,'POINT! '+S.p[b.x<SW/2?1:0].name);return}}
+  else if(b.y>GR-BR_){b.y=GR-BR_;b.vy=-b.vy*(S.mode==='basket'?0.8:0.72);if(Math.abs(b.vy)<12)b.vy=0;b.vx*=0.985}
+  if(S.mode==='soccer'){
+    [[0,GW],[SW-GW,SW]].forEach(([x1,x2],side)=>{
+      if(b.x>x1-BR_&&b.x<x2+BR_){if(py+BR_<=GY&&b.y+BR_>GY&&b.x>=x1&&b.x<=x2){b.y=GY-BR_;b.vy=-Math.abs(b.vy)*0.7}
+        else if(py-BR_>=GY&&b.y-BR_<GY&&b.x>=x1&&b.x<=x2){b.y=GY+BR_;b.vy=Math.abs(b.vy)}}
+      circPt(b,side?x1:x2,GY,0.7)})}
+  if(S.mode==='basket'){HOOP.bb.forEach(r=>circRect(b,r.x,r.y,r.w,r.h,0.6));HOOP.rim.forEach(([bk,fr])=>{circPt(b,bk,HOOP.y,0.5);circPt(b,fr,HOOP.y,0.5)});
+    HOOP.rim.forEach(([bk,fr],side)=>{const lo=Math.min(bk,fr)+2,hi=Math.max(bk,fr)-2;if(py<HOOP.y&&b.y>=HOOP.y&&b.vy>0&&b.x>lo&&b.x<hi){const who=side===0?1:0;scScore(who,2,'SWISH! +2 '+S.p[who].name)}});
+    if(S.state!=='play')return}
+  S.p.forEach(p=>{const dx=b.x-p.x,dy=b.y-p.y,d=Math.hypot(dx,dy),R0=p.r+BR_;
+    if(d<R0&&d>0&&dy<=1){const nx=dx/d,ny=dy/d;b.x=p.x+nx*R0;b.y=p.y+ny*R0;const rvx=b.vx-p.vx,rvy=b.vy-p.vy,vn=rvx*nx+rvy*ny;
+      if(vn<0){b.vx-=1.8*vn*nx;b.vy-=1.8*vn*ny;if(AU.sfx&&AU.ctx&&Math.abs(vn)>40)tone(420+Math.random()*80,0.05,'sine',0.12)}}});
+  const sp=Math.hypot(b.vx,b.vy);if(sp>M.max){b.vx*=M.max/sp;b.vy*=M.max/sp}
+  if(S.mode==='soccer'){if(b.x+BR_<GW&&b.y>GY)scScore(1,1,'GOAL! Mint');else if(b.x-BR_>SW-GW&&b.y>GY)scScore(0,1,'GOAL! Pink')}}
+function scDraw(){const g=scg,S=SC;g.setTransform(2,0,0,2,0,0);
+  const sky=g.createLinearGradient(0,0,0,GR);sky.addColorStop(0,S.mode==='volley'?'#ff9a5a':'#1c0a2e');sky.addColorStop(1,S.mode==='volley'?'#ffd6a5':'#4e1b6a');g.fillStyle=sky;g.fillRect(0,0,SW,SH);
+  if(S.mode!=='volley'){g.fillStyle='rgba(255,255,255,.08)';for(let i=0;i<5;i++){g.beginPath();g.moveTo(30+i*60,0);g.lineTo(10+i*60,GR);g.lineTo(60+i*60,GR);g.closePath();g.fill()}}
+  else{g.fillStyle='#fff3a0';g.beginPath();g.arc(240,34,16,0,7);g.fill()}
+  if(S.mode==='soccer'){g.fillStyle='#2f9e44';g.fillRect(0,GR,SW,SH-GR);g.fillStyle='#37b24d';for(let x=0;x<SW;x+=20)g.fillRect(x,GR,10,SH-GR)}
+  else if(S.mode==='basket'){g.fillStyle='#c98a4a';g.fillRect(0,GR,SW,SH-GR);g.fillStyle='#b97a3a';for(let x=0;x<SW;x+=12)g.fillRect(x,GR,1,SH-GR)}
+  else{g.fillStyle='#f2d39b';g.fillRect(0,GR,SW,SH-GR);g.fillStyle='#e9c17a';for(let x=3;x<SW;x+=9)g.fillRect(x,GR+3+(x%4),2,1)}
+  g.fillStyle='rgba(255,255,255,.5)';if(S.mode!=='volley')g.fillRect(SW/2-0.5,GR,1,SH-GR);
+  if(S.mode==='soccer')[[0,GW],[SW-GW,SW]].forEach(([x1,x2])=>{g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=0.5;for(let x=x1;x<=x2;x+=4){g.beginPath();g.moveTo(x,GY);g.lineTo(x,GR);g.stroke()}for(let y=GY;y<=GR;y+=4){g.beginPath();g.moveTo(x1,y);g.lineTo(x2,y);g.stroke()}
+    g.fillStyle='#ffffff';g.fillRect(x1,GY-1.5,x2-x1,3);g.fillRect(x1===0?x2-1.5:x1,GY,3,GR-GY)});
+  if(S.mode==='basket'){HOOP.bb.forEach(r=>{g.fillStyle='#ffffff';g.fillRect(r.x,r.y,r.w,r.h);g.fillStyle='#a9b4c2';g.fillRect(r.x+(r.x<SW/2?0:1),r.y+r.h,2,GR-r.y-r.h)});
+    HOOP.rim.forEach(([bk,fr])=>{g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=0.6;const lo=Math.min(bk,fr),hi=Math.max(bk,fr);for(let i=0;i<=4;i++){g.beginPath();g.moveTo(lo+i*(hi-lo)/4,HOOP.y);g.lineTo(lo+3+i*(hi-lo-6)/4,HOOP.y+12);g.stroke()}
+      g.fillStyle='#ff6b00';g.fillRect(lo,HOOP.y-1,hi-lo,2)})}
+  if(S.mode==='volley'){g.fillStyle='#ffffff';g.fillRect(NET.x,NET.y,NET.w,GR-NET.y);g.fillStyle='#3a0d2a';for(let y=NET.y+3;y<GR;y+=5)g.fillRect(NET.x,y,NET.w,1)}
+  if(S.pu){const q=S.pu,P=PUS[q.type],pul=1+Math.sin(performance.now()/150)*0.15;g.fillStyle=P.c;g.beginPath();g.arc(q.x,q.y+Math.sin(performance.now()/300)*2,6*pul,0,7);g.fill();g.strokeStyle='#ffffff';g.lineWidth=1;g.stroke();
+    g.fillStyle='#1a1020';g.font='bold 8px sans-serif';g.textAlign='center';g.fillText(P.l,q.x,q.y+3+Math.sin(performance.now()/300)*2)}
+  const b=S.ball;
+  S.p.forEach(p=>{if(p.fx.fast>0){g.fillStyle=p.c+'55';g.beginPath();g.arc(p.x-Math.sign(p.vx||p.eye)*6,p.y,p.r,Math.PI,0);g.fill()}
+    g.fillStyle=p.fx.freeze>0?'#d0ebff':p.c;g.beginPath();g.arc(p.x,p.y,p.r,Math.PI,0);g.closePath();g.fill();g.strokeStyle=p.fx.freeze>0?'#74c0fc':p.d;g.lineWidth=1.5;g.stroke();
+    const sc=p.r/15,ex=p.x+p.eye*7*sc,ey=p.y-8*sc,ang=Math.atan2(b.y-ey,b.x-ex);g.fillStyle='#fff';g.beginPath();g.arc(ex,ey,3.6*sc,0,7);g.fill();g.fillStyle='#1a1020';g.beginPath();g.arc(ex+Math.cos(ang)*1.7*sc,ey+Math.sin(ang)*1.7*sc,1.7*sc,0,7);g.fill();
+    const act=Object.keys(p.fx).filter(k=>p.fx[k]>0).map(k=>PUS[k].l).join(' ');if(act){g.fillStyle='#ffd23f';g.font='bold 7px sans-serif';g.textAlign='center';g.fillText(act,p.x,p.y-p.r-3)}});
+  if(S.mode==='basket'){g.fillStyle='#ff8c1a';g.beginPath();g.arc(b.x,b.y,BR_,0,7);g.fill();g.strokeStyle='#6b3a00';g.lineWidth=0.6;g.beginPath();g.moveTo(b.x-BR_,b.y);g.lineTo(b.x+BR_,b.y);g.moveTo(b.x,b.y-BR_);g.lineTo(b.x,b.y+BR_);g.stroke()}
+  else if(S.mode==='volley'){g.fillStyle='#ffffff';g.beginPath();g.arc(b.x,b.y,BR_,0,7);g.fill();g.strokeStyle='#5ec8ff';g.lineWidth=0.8;g.beginPath();g.arc(b.x,b.y,BR_-1.5,0.3,2.4);g.stroke()}
+  else{g.fillStyle='#e9a650';g.beginPath();g.arc(b.x,b.y,BR_,0,7);g.fill();g.fillStyle='#ff7aa8';g.beginPath();g.arc(b.x,b.y-0.4,BR_-1.2,0,7);g.fill();g.fillStyle='#4e1b6a';g.beginPath();g.arc(b.x,b.y,1.3,0,7);g.fill()}
+  if(b.y<0){g.fillStyle='#ffd23f';g.beginPath();g.moveTo(b.x,2);g.lineTo(b.x-3,7);g.lineTo(b.x+3,7);g.fill()}
+  S.parts.forEach(q=>{g.fillStyle=q.c;g.fillRect(q.x,q.y,2,2)});
+  if(S.state!=='play'){g.font='bold 22px sans-serif';g.textAlign='center';g.lineWidth=4;g.strokeStyle='#1a0a14';g.fillStyle='#ffd23f';const t=S.state==='over'?'FULL TIME!':S.banner;g.strokeText(t,SW/2,58);g.fillText(t,SW/2,58)}}
+function scLoop(now){if(!soccerOn||!SC)return;scAcc+=Math.min(0.1,(now-scLast)/1000);scLast=now;while(scAcc>=SDT){scAcc-=SDT;scStep()}scDraw();scRaf=requestAnimationFrame(scLoop)}
+function scMenu(){cancelAnimationFrame(scRaf);$('scEnd').hidden=true;$('scMenu').hidden=false;$('scPuLine').textContent=''}
+function scOpen(){if(soccerOn||invOn||mgOn||brawlOn||bossOn||nukeOn)return;soccerOn=true;$('soccer').hidden=false;scKeys={};SC=null;
+  const g=scg;g.setTransform(2,0,0,2,0,0);g.fillStyle='#1c0a2e';g.fillRect(0,0,SW,SH);scMenu();SFX.power()}
+function scClose(){soccerOn=false;cancelAnimationFrame(scRaf);SC=null;$('soccer').hidden=true;$('scMenu').hidden=true;$('scEnd').hidden=true;last=performance.now()}
+const SCK=['a','s','d','j','k','l'];
+document.addEventListener('keydown',e=>{if(!soccerOn)return;if(e.key==='Escape'){scClose();return}const k=e.key.toLowerCase();if(SCK.includes(k)){e.preventDefault();scKeys[k]=true}});
+document.addEventListener('keyup',e=>{if(!soccerOn)return;const k=e.key.toLowerCase();if(SCK.includes(k))scKeys[k]=false});
+document.querySelectorAll('.scPad button').forEach(b=>{const k=b.dataset.k;
+  b.addEventListener('pointerdown',e=>{e.preventDefault();scKeys[k]=true;try{b.setPointerCapture(e.pointerId)}catch(_){}});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,()=>{scKeys[k]=false}))});
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{scNewMatch(b.dataset.mode);SFX.power()}));
+$('scPuBtn').addEventListener('click',()=>{scPowers=!scPowers;$('scPuBtn').textContent='Power-ups: '+(scPowers?'on':'off');$('scPuBtn').setAttribute('aria-pressed',scPowers)});
+$('scQuit').addEventListener('click',scClose);$('scBack').addEventListener('click',scClose);$('scMenuBack').addEventListener('click',scClose);
+$('scRe').addEventListener('click',()=>{scNewMatch();SFX.power()});$('scChange').addEventListener('click',scMenu);
+let dTaps=[];
+$('secretD').addEventListener('click',e=>{e.stopPropagation();const n=performance.now();dTaps=dTaps.filter(t=>n-t<900);dTaps.push(n);if(dTaps.length>=3){dTaps=[];scOpen()}});
 let rTaps=[];
 $('secretR').addEventListener('click',e=>{e.stopPropagation();const n=performance.now();rTaps=rTaps.filter(t=>n-t<900);rTaps.push(n);if(rTaps.length>=3){rTaps=[];brOpen()}});
 let crewAcc=0,last=performance.now(),rushAcc=0,saveAcc=0,rwAcc=0,goldIn=30,goldLeft=0;
@@ -1035,7 +1242,7 @@ goldEl.addEventListener('click',()=>{
   else{const amt=Math.max(50,perSec()*90,perClick()*30);gain(amt);toast('Golden doughnut! +'+fmt(amt)+' doughnuts')}
   renderUpgrades();render();save()});
 setInterval(()=>{
-  if(invOn||mgOn||brawlOn||bossOn){last=performance.now();return}
+  if(invOn||mgOn||brawlOn||bossOn||nukeOn||soccerOn){last=performance.now();return}
   const now=performance.now(),dt=Math.min(1,(now-last)/1000);last=now;
   if(document.visibilityState==='visible')teacherTick(dt);if(tOn)return;
   if(document.visibilityState==='visible')shoutTick(dt);
@@ -1055,13 +1262,13 @@ function rbGain(){return Math.floor(Math.sqrt((s.runTotal||0)/1e9))}
 $('rbBtn').addEventListener('click',()=>{const g=rbGain();if(g<1)return;$('rbAsk').textContent='Rebirth to double your tap power (x'+fmt(rbTap()*2)+' forever) and get +'+g+' sugar crystal'+(g===1?'':'s')+' (+'+((s.crystals+g)*10)+'% doughnuts)? Your doughnuts, helpers, upgrades, skills and level will reset. You keep your crystals and skins.';$('rbModal').classList.add('open')});
 $('rbNo').addEventListener('click',()=>$('rbModal').classList.remove('open'));
 $('rbYes').addEventListener('click',()=>{const g=rbGain();$('rbModal').classList.remove('open');if(g<1)return;
-  const keep={crystals:(s.crystals||0)+g,rebirths:(s.rebirths||0)+1,skinsOwned:s.skinsOwned,skin:s.skin,invHigh:s.invHigh,total:s.total,goldCaught:s.goldCaught,bossWins:s.bossWins};
-  s=Object.assign(fresh(),keep);save();crewKey='';shoutId=null;
+  const keep={crystals:(s.crystals||0)+g,rebirths:(s.rebirths||0)+1,skinsOwned:s.skinsOwned,skin:s.skin,invHigh:s.invHigh,total:s.total,goldCaught:s.goldCaught,bossWins:s.bossWins,nukes:s.nukes,testMode:s.testMode};
+  s=Object.assign(fresh(),keep);save();crewKey=null;shoutId=null;
   renderShop();renderSkills();renderRewards();renderUpgrades(true);applySkin();renderSkins(true);render();
   SFX.power();setTimeout(()=>SFX.claim(),500);toast('Reborn! Taps x'+fmt(rbTap())+' forever, +'+g+' sugar crystal'+(g===1?'':'s')+' (+'+(s.crystals*10)+'% doughnuts)')});
 $('resetBtn').addEventListener('click',()=>$('modal').classList.add('open'));
 $('noReset').addEventListener('click',()=>$('modal').classList.remove('open'));
-$('yesReset').addEventListener('click',()=>{s=fresh();save();$('modal').classList.remove('open');crewKey='';renderShop();renderSkills();renderRewards();renderUpgrades(true);applySkin();renderSkins(true);render();toast('Fresh start!')});
+$('yesReset').addEventListener('click',()=>{s=fresh();save();$('modal').classList.remove('open');crewKey=null;renderShop();renderSkills();renderRewards();renderUpgrades(true);applySkin();renderSkins(true);render();toast('Fresh start!')});
 window.addEventListener('pagehide',save);
 applySkin();renderSkins(true);renderUpgrades(true);renderShop();renderSkills();renderRewards();render();
 }
