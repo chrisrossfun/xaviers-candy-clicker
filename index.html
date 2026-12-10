@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Xavier's Doughnut Clicker</title>
+<title>Xavier&#39;s Doughnut Clicker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -235,6 +235,8 @@ h1{margin:0;font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:800;lett
 @keyframes snowfall{to{transform:translate(24px,620px)}}
 .svBtns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 #svCode{width:100%;font:13px/1.4 ui-monospace,Menlo,monospace;border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.visBox{display:grid;gap:6px;margin:6px 0 12px;padding:12px;border-radius:14px;background:var(--track)}
+.visList{margin:0;padding-left:18px;font-size:14px;line-height:1.45}
 /* toast + modal */
 #toasts{position:fixed;left:50%;bottom:18px;translate:-50% 0;display:grid;gap:8px;z-index:20;width:min(92vw,380px)}
 .toast{background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 16px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:tin .25s ease-out}
@@ -311,6 +313,7 @@ h1{margin:0;font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:800;lett
     </section>
     <section class="panel" aria-labelledby="dbgTitle" id="dbgPanel" hidden>
       <h2 id="dbgTitle">Test tools <small>Only in test mode</small></h2>
+      <div class="visBox"><div class="name">Visits</div><div class="desc" id="visTotal">Press Refresh visits to see who has opened the game.</div><ul class="visList" id="visList"></ul><div><button class="ghost" id="visRefresh">Refresh visits</button></div><div class="desc">Counts visits from you and from anyone you share it with as a Contributor or Editor. View-only and signed-out visitors cannot be counted.</div></div>
       <div class="svBtns"><button class="btn gold" id="dbgTurbo" aria-pressed="false">Turbo: off</button><button class="ghost" id="dbgGold">Golden doughnut</button><button class="ghost" id="dbgCrumb">Mrs Crumb</button><button class="ghost" id="dbgShout">Helper shout</button><button class="ghost" id="dbgJan">Janitor</button><button class="ghost" id="dbgRb">Rainbow doughnut</button><button class="ghost" id="dbgMy">Mystery candies</button><button class="ghost" id="dbgCash">+1T doughnuts</button></div>
     </section>
     <div class="foot"><span>Progress saves automatically in this browser.</span><button class="ghost" id="resetBtn">Start over</button></div>
@@ -1299,6 +1302,24 @@ $('dbgCrumb').addEventListener('click',()=>{if(SHOP.some(b=>s.owned[b.id]))tIn=0
 $('dbgShout').addEventListener('click',()=>{if(SHOP.some(b=>s.owned[b.id])){shoutId=null;shoutIn=0}else toast('Hire a helper first')});
 $('dbgJan').addEventListener('click',()=>{if(!jan)janStart()});
 $('dbgCash').addEventListener('click',()=>{gain(1e12);render()});
+/* ---------- visit counter (shared db) ---------- */
+let visDb=null,visUser=null;
+(async()=>{try{if(!window.claude||typeof claude.use!=='function')return;visDb=await claude.use('db');visUser=await claude.use('user');if(!visDb||!visUser)return;
+  const id=await visUser.id();if(!id)return;const ref=visDb.collection('visits').doc(id),snap=await ref.get(),d=snap.exists?(snap.data()||{}):{},now=new Date().toISOString();
+  await ref.set({count:(Number(d.count)||0)+1,first:d.first||now,last:now})}catch(e){}})();
+async function loadVisits(){const out=$('visTotal'),ul=$('visList');ul.textContent='';
+  if(!visDb||!visUser){out.textContent='Visit counts only work when the game is opened on claude.ai.';return}
+  out.textContent='Loading visits...';
+  try{const snap=await visDb.collection('visits').get();if(snap.empty){out.textContent='No visits counted yet.';return}
+    const docs=snap.docs.map(x=>Object.assign({id:x.id},x.data()||{})).sort((a,b)=>String(b.last||'').localeCompare(String(a.last||'')));
+    const total=docs.reduce((a,x)=>a+(Number(x.count)||0),0);let ps={};try{ps=(await visUser.profiles(docs.map(x=>x.id)))||{}}catch(e){}
+    let me=null;try{me=await visUser.id()}catch(e){}
+    out.textContent='Opened '+total+' time'+(total===1?'':'s')+' by '+docs.length+' '+(docs.length===1?'person':'people')+' since counting started.';
+    docs.forEach(x=>{const li=document.createElement('li'),c=Number(x.count)||0,nm=(ps[x.id]&&ps[x.id].name)||'Someone',when=x.last?new Date(x.last).toLocaleString():'';
+      li.textContent=nm+(x.id===me?' (you)':'')+': '+c+' visit'+(c===1?'':'s')+(when?', last '+when:'');ul.appendChild(li)})}
+  catch(e){out.textContent='Visit counts can only be seen by you, as the owner.'}}
+$('visRefresh').addEventListener('click',loadVisits);
+setTimeout(()=>{if(s.testMode)loadVisits()},3000);
 let rTaps=[];
 $('secretR').addEventListener('click',e=>{e.stopPropagation();const n=performance.now();rTaps=rTaps.filter(t=>n-t<900);rTaps.push(n);if(rTaps.length>=3){rTaps=[];brOpen()}});
 let crewAcc=0,last=performance.now(),rushAcc=0,saveAcc=0,rwAcc=0,goldIn=30,goldLeft=0;
